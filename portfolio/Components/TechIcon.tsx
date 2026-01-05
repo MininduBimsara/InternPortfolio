@@ -24,9 +24,15 @@ const iconMap: Record<string, keyof typeof simpleIcons> = {
   Redux: "siRedux",
   Nextjs: "siNextdotjs",
   Framer: "siFramer",
+  Laravel: "siLaravel",
   RabbitMQ: "siRabbitmq",
   PayPal: "siPaypal",
   Nestjs: "siNestjs",
+  Vuejs: "siVuedotjs",
+  Postman: "siPostman",
+  Supabase: "siSupabase",
+  Vercel: "siVercel",
+  GitHub: "siGithub",
 };
 
 interface TechIconProps {
@@ -55,6 +61,7 @@ const TechIcon = ({ name, className = "" }: TechIconProps) => {
         alt="AWS"
         width={48}
         height={48}
+        style={{ filter: "invert(70%) brightness(200%)" }}
         className={className}
       />
     );
@@ -64,7 +71,21 @@ const TechIcon = ({ name, className = "" }: TechIconProps) => {
     return (
       <Image
         src="/icons/azure.svg"
+        style={{ filter: "invert(70%) brightness(200%)" }}
         alt="Azure"
+        width={48}
+        height={48}
+        className={className}
+      />
+    );
+  }
+
+  if (name === "CSS3") {
+    return (
+      <Image
+        src="/icons/css.svg"
+        style={{ filter: "invert(70%) brightness(200%)" }}
+        alt="CSS3"
         width={48}
         height={48}
         className={className}

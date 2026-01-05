@@ -28,7 +28,13 @@ const techSkills: string[] = [
   "Framer",
   "RabbitMQ",
   "PayPal",
+  "Laravel",
   "Nestjs",
+  "Vuejs",
+  "Postman",
+  "Supabase",
+  "Vercel",
+  "GitHub",
 ];
 
 const TechSkillsCarousel = () => {

@@ -17,8 +17,9 @@ const Header = () => {
   }, []);
 
   const navItems = [
-    { label: "Work", href: "#work" },
     { label: "Skills", href: "#skills" },
+    { label: "Experience", href: "#experience" },
+    { label: "Work", href: "#work" },
     { label: "Education", href: "#education" },
     { label: "Blog", href: "#blog" },
     { label: "Contact", href: "#contact" },
