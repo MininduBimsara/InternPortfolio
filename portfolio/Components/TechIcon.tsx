@@ -38,12 +38,36 @@ const TechIcon = ({ name, className = "" }: TechIconProps) => {
   if (name === "Java") {
     return (
       <Image
-        src="/icons/java.svg" // Make sure it's under /public/icons/java.svg
+        src="/icons/java.svg"
         alt="Java"
         width={48}
         height={48}
         className={className}
         style={{ filter: "invert(70%) brightness(200%)" }}
+      />
+    );
+  }
+
+  if (name === "AWS") {
+    return (
+      <Image
+        src="/icons/aws.svg"
+        alt="AWS"
+        width={48}
+        height={48}
+        className={className}
+      />
+    );
+  }
+
+  if (name === "Azure") {
+    return (
+      <Image
+        src="/icons/azure.svg"
+        alt="Azure"
+        width={48}
+        height={48}
+        className={className}
       />
     );
   }
@@ -61,7 +85,7 @@ const TechIcon = ({ name, className = "" }: TechIconProps) => {
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      fill={icon.hex || "currentColor"} // Use brand color or fallback
+      fill="white"
     >
       <title>{icon.title}</title>
       <path d={icon.path} />
