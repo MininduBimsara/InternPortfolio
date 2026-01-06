@@ -1,10 +1,12 @@
 "use client";
 
 import React from "react";
+import { Briefcase, Calendar } from "lucide-react";
 
 interface Experience {
   title: string;
   company: string;
+  companyFull?: string;
   period: string;
   description: string[];
 }
@@ -12,7 +14,8 @@ interface Experience {
 const experiences: Experience[] = [
   {
     title: "Software Engineer Intern",
-    company: "GIS Solutions (Pvt) Ltd (Member of Just In Time Group)",
+    company: "GIS Solutions (Pvt) Ltd",
+    companyFull: "Member of Just In Time Group",
     period: "09/2025 – Present",
     description: [
       "Joining the team at Sri Lanka's official Esri distributor to develop solutions using Geographic Information Systems (GIS) technologies.",
@@ -24,41 +27,60 @@ const experiences: Experience[] = [
 
 const ExperienceSection = () => {
   return (
-    <section id="experience" className="py-24 px-6 bg-black">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-center text-xl font-light tracking-widest text-white/50 uppercase mb-16">
-          Professional Experience
-        </h2>
+    <section
+      id="experience"
+      className="py-32 px-6 bg-black relative overflow-hidden"
+    >
+      <div className="max-w-5xl mx-auto relative z-10">
+        {/* Section Header */}
+        <div className="mb-20">
+          <h2 className="text-6xl md:text-7xl tracking-tight">EXPERIENCE</h2>
+        </div>
 
-        <div className="space-y-12">
+        {/* Experience Cards */}
+        <div className="space-y-8">
           {experiences.map((exp, index) => (
-            <div
-              key={index}
-              className="relative border border-white/10 rounded-lg p-8 bg-white/5 backdrop-blur-sm hover:border-white/20 transition-all duration-300"
-            >
-              <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
-                <div className="flex-1">
-                  <h3 className="text-2xl font-semibold text-white mb-2">
-                    {exp.title}
-                  </h3>
-                  <p className="text-lg text-white/70 mb-2">{exp.company}</p>
-                </div>
-                <span className="text-sm text-white/50 uppercase tracking-wider md:ml-4">
-                  {exp.period}
-                </span>
-              </div>
+            <div key={index} className="group relative">
+              {/* Card */}
+              <div className="relative p-8 md:p-10 transition-all duration-500 border-2 border-white/30 hover:border-white">
+                {/* Header */}
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
+                  <div>
+                    <h3 className="text-3xl md:text-4xl tracking-tight mb-2">
+                      {exp.title}
+                    </h3>
+                    <div className="flex flex-wrap items-center gap-4 text-white/70">
+                      <span className="flex items-center gap-2">
+                        <Briefcase className="w-4 h-4" />
+                        <span>{exp.company}</span>
+                      </span>
+                      {exp.companyFull && (
+                        <span className="text-sm opacity-60">
+                          ({exp.companyFull})
+                        </span>
+                      )}
+                    </div>
+                  </div>
 
-              <ul className="space-y-3 mt-6">
-                {exp.description.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="text-white/60 leading-relaxed flex items-start"
-                  >
-                    <span className="text-white/40 mr-3 mt-1.5">•</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+                  <div className="flex items-center gap-2 px-4 py-2 border border-white/30">
+                    <Calendar className="w-4 h-4" />
+                    <span className="text-sm">{exp.period}</span>
+                  </div>
+                </div>
+
+                {/* Description */}
+                <ul className="space-y-3">
+                  {exp.description.map((item, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-3 text-white/70"
+                    >
+                      <span className="mt-2 w-1.5 h-1.5 flex-shrink-0 bg-white" />
+                      <span className="leading-relaxed">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))}
         </div>

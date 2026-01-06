@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight, Award } from "lucide-react";
+import { ExternalLink, Award, CheckCircle } from "lucide-react";
 import {
   SiUdemy,
   SiAmazon,
@@ -96,46 +96,58 @@ const certificationsData: Certification[] = [
   },
 ];
 
-// Updated main component to match the UI of other sections
 const CertificationsGallery = () => {
   return (
     <section
       id="certifications"
-      className="py-32 px-6 border-t border-white/10"
+      className="py-32 px-6 border-t border-white/10 bg-black"
     >
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-5xl font-light mb-16 tracking-tight">
-          CERTIFICATIONS
-        </h2>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <h2 className="text-6xl md:text-7xl tracking-tight text-white">
+            CERTIFICATIONS
+          </h2>
 
-        {/* Container for timeline-style list, matching the Education section */}
-        <div className="space-y-px bg-white/10">
-          {certificationsData.map((cert) => (
+          <div className="flex items-center gap-2 px-4 py-2 border border-white/30">
+            <Award className="w-5 h-5" />
+            <span className="text-sm">
+              {certificationsData.length} Verified
+            </span>
+          </div>
+        </div>
+
+        {/* Certifications Grid */}
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {certificationsData.map((cert, index) => (
             <a
               key={cert.id}
               href={cert.verifyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="block bg-black p-8 md:p-12 hover:bg-white hover:text-black transition-all group cursor-pointer"
+              className="group relative p-6 transition-all duration-300 bg-black hover:bg-white hover:text-black"
+              style={{ animationDelay: `${index * 50}ms` }}
             >
-              <div className="flex flex-col md:flex-row justify-between gap-x-8 gap-y-4">
-                {/* Left side: Provider & Date */}
-                <div className="w-full md:w-1/3 flex-shrink-0">
-                  <p className="text-xl text-white group-hover:text-black transition-colors">
+              {/* Category badge */}
+              <div className="inline-flex items-center gap-2 px-2 py-1 mb-4 text-xs border border-white opacity-60 group-hover:opacity-100 group-hover:border-black">
+                <CheckCircle className="w-3 h-3" />
+                {cert.category}
+              </div>
+
+              <h3 className="text-xl mb-2 group-hover:text-black">
+                {cert.title}
+              </h3>
+
+              <div className="flex items-center justify-between mt-4 pt-4 border-t border-white opacity-20 group-hover:opacity-40 group-hover:border-black">
+                <div>
+                  <p className="text-sm opacity-60 group-hover:text-black group-hover:opacity-100">
                     {cert.provider}
                   </p>
-                  <p className="text-sm tracking-wider text-white/50 group-hover:text-black/50 transition-colors mt-1">
-                    Issued: {cert.issueDate}
+                  <p className="text-xs opacity-40 group-hover:text-black group-hover:opacity-100">
+                    {cert.issueDate}
                   </p>
                 </div>
 
-                {/* Right side: Title & Verification Arrow */}
-                <div className="w-full md:w-2/3 flex justify-between items-start gap-4">
-                  <h3 className="text-3xl font-light tracking-tight text-white group-hover:text-black transition-colors">
-                    {cert.title}
-                  </h3>
-                  <ArrowUpRight className="h-6 w-6 flex-shrink-0 text-white/50 group-hover:text-black transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </div>
+                <ExternalLink className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 opacity-30 group-hover:opacity-100" />
               </div>
             </a>
           ))}

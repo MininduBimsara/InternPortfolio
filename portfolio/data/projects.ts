@@ -1,5 +1,5 @@
 // src/data/projects.ts
-import { Project } from "@/components/InteractiveProjectShowcase";
+import { Project } from "@/Components/InteractiveProjectShowcase";
 
 export const projectData: Project[] = [
   {

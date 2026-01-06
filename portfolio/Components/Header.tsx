@@ -3,7 +3,11 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
-const Header = () => {
+interface HeaderProps {
+  scrollY?: number;
+}
+
+const Header: React.FC<HeaderProps> = ({ scrollY: externalScrollY }) => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -39,7 +43,7 @@ const Header = () => {
           href="#"
           className="text-xl font-light tracking-tight hover:text-white/70 transition-colors"
         >
-          PORTFOLIO
+
         </a>
 
         {/* Desktop Navigation */}
