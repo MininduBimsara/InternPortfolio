@@ -31,7 +31,7 @@ const MainContent = () => {
   return (
     <>
       <Header scrollY={scrollY} />
-      {isMounted && <ScrollingHeroImage src="/black.png" alt="Portfolio" />}
+      {isMounted && <ScrollingHeroImage src="/newblack.png" alt="Portfolio" />}
       <HeroSection scrollY={scrollY} />
       <div id="skills">
         <TechSkillsCarousel />

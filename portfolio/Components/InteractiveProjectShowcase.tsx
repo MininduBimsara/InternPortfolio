@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { useEffect } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
 
@@ -27,18 +28,30 @@ const InteractiveProjectShowcase = ({
   projects,
 }: InteractiveProjectShowcaseProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   const handlePrev = () => {
     setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? projects.length - 1 : prevIndex - 1
+      prevIndex === 0 ? projects.length - 1 : prevIndex - 1,
     );
   };
 
   const handleNext = () => {
     setCurrentIndex((prevIndex) =>
-      prevIndex === projects.length - 1 ? 0 : prevIndex + 1
+      prevIndex === projects.length - 1 ? 0 : prevIndex + 1,
     );
   };
+
+  // Auto-advance like a carousel, pauses on hover/focus
+  useEffect(() => {
+    if (isPaused || projects.length <= 1) return;
+    const id = setInterval(() => {
+      setCurrentIndex((prevIndex) =>
+        prevIndex === projects.length - 1 ? 0 : prevIndex + 1,
+      );
+    }, 5000); // advance every 5s
+    return () => clearInterval(id);
+  }, [isPaused, projects.length]);
 
   if (!projects || projects.length === 0) {
     return (
@@ -51,10 +64,17 @@ const InteractiveProjectShowcase = ({
   const currentProject = projects[currentIndex];
 
   return (
-    <section id="work" className="py-32 px-6 border-t border-white/10">
+    <section
+      id="work"
+      className="py-32 px-6 border-t border-white/10"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
       <div className="max-w-7xl mx-auto">
         <h2 className="text-5xl font-light mb-16 tracking-tight">
-          SELECTED WORK
+          SELECTED PROJECTS
         </h2>
 
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -104,7 +124,7 @@ const InteractiveProjectShowcase = ({
                     href={currentProject.liveLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 h-12 border border-white/30 hover:bg-white hover:text-black transition-all text-sm tracking-wider"
+                    className="inline-flex items-center gap-2 px-6 h-12 border border-white/30 hover:border-white hover:scale-105 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200 text-sm tracking-wider"
                   >
                     <ExternalLink className="w-4 h-4" /> LIVE DEMO
                   </a>
@@ -114,7 +134,7 @@ const InteractiveProjectShowcase = ({
                     href={currentProject.repoLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-12 h-12 border border-white/30 flex items-center justify-center hover:bg-white hover:text-black transition-all"
+                    className="w-12 h-12 border border-white/30 flex items-center justify-center hover:border-white hover:scale-110 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200"
                   >
                     <Github className="w-5 h-5" />
                   </a>
@@ -126,14 +146,14 @@ const InteractiveProjectShowcase = ({
             <div className="absolute -bottom-20 md:-bottom-16 right-0 flex items-center gap-2">
               <button
                 onClick={handlePrev}
-                className="w-12 h-12 border border-white/30 flex items-center justify-center hover:bg-white hover:text-black transition-all"
+                className="w-12 h-12 border border-white/30 flex items-center justify-center hover:border-white hover:scale-110 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200"
                 aria-label="Previous Project"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={handleNext}
-                className="w-12 h-12 border border-white/30 flex items-center justify-center hover:bg-white hover:text-black transition-all"
+                className="w-12 h-12 border border-white/30 flex items-center justify-center hover:border-white hover:scale-110 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200"
                 aria-label="Next Project"
               >
                 <ArrowRight className="w-5 h-5" />

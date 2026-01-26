@@ -55,9 +55,9 @@ const ContactSection = () => {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 border border-white/10 bg-white/5 p-4 transition-colors hover:border-white/30"
+                    className="group flex items-center gap-4 border border-white/10 bg-white/5 p-4 hover:border-white/50 hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all"
                   >
-                    <div className="w-12 h-12 border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all">
+                    <div className="w-12 h-12 border border-white/20 flex items-center justify-center group-hover:border-white group-hover:scale-110 transition-all">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
@@ -152,7 +152,7 @@ const ContactSection = () => {
 
               <button
                 type="submit"
-                className="w-full h-12 border border-white/30 flex items-center justify-center gap-2 hover:bg-white hover:text-black transition-all text-sm tracking-wider group"
+                className="w-full h-12 border border-white/30 flex items-center justify-center gap-2 hover:border-white hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all text-sm tracking-wider group"
               >
                 <span>SEND MESSAGE</span>
                 <Send className="w-4 h-4 transition-transform group-hover:translate-x-1" />

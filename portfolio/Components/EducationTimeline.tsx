@@ -54,7 +54,7 @@ const EducationTimeline = () => {
           {educationHistory.map((item, index) => (
             <div
               key={index}
-              className="bg-black p-8 md:p-12 hover:bg-white hover:text-black transition-all group cursor-pointer"
+              className="bg-black p-8 md:p-12 border border-white/10 hover:border-white hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] transition-all group cursor-pointer"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="flex flex-col md:flex-row justify-between gap-8">
@@ -66,23 +66,23 @@ const EducationTimeline = () => {
                       alt={item.institution}
                       width={120}
                       height={120}
-                      className="rounded-lg object-contain bg-white p-2"
+                      className="rounded-lg object-contain bg-white p-2 group-hover:scale-110 transition-transform"
                     />
                   </div>
-                  <p className="text-sm tracking-wider text-white/50 group-hover:text-black/50 transition-colors">
+                  <p className="text-sm tracking-wider text-white/50 group-hover:text-white/80 transition-colors">
                     {item.dates}
                   </p>
                 </div>
 
                 {/* Right side: Details */}
                 <div className="w-full md:w-3/4">
-                  <h3 className="text-3xl font-light tracking-tight text-white group-hover:text-black transition-colors">
+                  <h3 className="text-3xl font-light tracking-tight text-white transition-colors">
                     {item.degree}
                   </h3>
-                  <p className="text-lg text-white/70 group-hover:text-black/70 mt-2 mb-4 transition-colors">
+                  <p className="text-lg text-white/70 group-hover:text-white/90 mt-2 mb-4 transition-colors">
                     {item.institution}
                   </p>
-                  <ul className="list-disc list-inside space-y-1 text-white/60 group-hover:text-black/60 transition-colors">
+                  <ul className="list-disc list-inside space-y-1 text-white/60 group-hover:text-white/80 transition-colors">
                     {item.details.map((detail, detailIndex) => (
                       <li key={detailIndex}>{detail}</li>
                     ))}

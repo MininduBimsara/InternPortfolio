@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
@@ -23,7 +24,7 @@ const Header: React.FC<HeaderProps> = ({ scrollY: externalScrollY }) => {
   const navItems = [
     { label: "Skills", href: "#skills" },
     { label: "Experience", href: "#experience" },
-    { label: "Work", href: "#work" },
+    { label: "Projects", href: "#work" },
     { label: "Education", href: "#education" },
     { label: "Blog", href: "#blog" },
     { label: "Contact", href: "#contact" },
@@ -42,9 +43,7 @@ const Header: React.FC<HeaderProps> = ({ scrollY: externalScrollY }) => {
         <a
           href="#"
           className="text-xl font-light tracking-tight hover:text-white/70 transition-colors"
-        >
-
-        </a>
+        ></a>
 
         {/* Desktop Navigation */}
         <ul className="hidden md:flex items-center gap-8">
@@ -61,14 +60,28 @@ const Header: React.FC<HeaderProps> = ({ scrollY: externalScrollY }) => {
           ))}
         </ul>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden w-10 h-10 border border-white/30 flex items-center justify-center hover:bg-white hover:text-black transition-all"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            <a className="hidden sm:inline text-sm tracking-wider text-white/80"
+            href="#hero">
+              Minindu Bimsara
+            </a>
+            
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            className="md:hidden w-10 h-10 border border-white/30 flex items-center justify-center hover:bg-white hover:text-black transition-all"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile Menu */}

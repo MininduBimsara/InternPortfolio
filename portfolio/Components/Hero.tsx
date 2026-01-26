@@ -9,6 +9,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
   return (
     <>
       {/* Animated Geometric Background */}
+
       <div className="fixed inset-0 overflow-hidden pointer-events-none opacity-10 bg-black">
         <svg className="absolute inset-0 w-full h-full ">
           <defs>
@@ -47,7 +48,10 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
       </div>
 
       {/* Hero Content Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-6 pt-20 bg-black">
+      <section
+        id="hero"
+        className="relative min-h-screen flex items-center justify-center px-6 pt-5 bg-black"
+      >
         <div className="max-w-7xl w-full relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-8 animate-fade-in">
@@ -68,7 +72,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
               </p>
               <div className="flex items-center gap-4 pt-4">
                 <a
-                  href="https://github.com"
+                  href="https://github.com/MininduBimsara"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-12 h-12 border border-white/30 flex items-center justify-center hover:bg-white hover:text-black transition-all"
@@ -88,7 +92,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
               style={{ animationDelay: "200ms" }}
             >
               <Image
-                src="/black.png"
+                src="/newblack.png"
                 alt="Portfolio"
                 width={800}
                 height={800}
