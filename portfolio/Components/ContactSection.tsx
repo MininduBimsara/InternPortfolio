@@ -1,30 +1,8 @@
 "use client";
 
 import { Mail, Github, Linkedin, Send } from "lucide-react";
-import { useState } from "react";
 
 const ContactSection = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle form submission here
-    console.log("Form submitted:", formData);
-  };
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
   const contactInfo = [
     {
       icon: Mail,
@@ -99,7 +77,28 @@ const ContactSection = () => {
             <h3 className="text-2xl font-light mb-6 tracking-tight">
               Send a Message
             </h3>
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form
+              action="https://formsubmit.co/minindubim@gmail.com"
+              method="POST"
+              className="space-y-6"
+            >
+              <input
+                type="hidden"
+                name="_subject"
+                value="New Portfolio Contact"
+              />
+              <input type="hidden" name="_captcha" value="false" />
+              <input
+                type="hidden"
+                name="_next"
+                value={`${typeof window !== "undefined" ? window.location.origin : ""}/`}
+              />
+              <input
+                type="hidden"
+                name="_autoresponse"
+                value="Thank you for reaching out! I'll get back to you as soon as possible."
+              />
+
               <div>
                 <label
                   htmlFor="name"
@@ -111,8 +110,6 @@ const ContactSection = () => {
                   type="text"
                   id="name"
                   name="name"
-                  value={formData.name}
-                  onChange={handleChange}
                   required
                   className="w-full bg-black border border-white/20 px-4 py-3 text-white focus:border-white focus:outline-none transition-colors"
                   placeholder="Your name"
@@ -130,8 +127,6 @@ const ContactSection = () => {
                   type="email"
                   id="email"
                   name="email"
-                  value={formData.email}
-                  onChange={handleChange}
                   required
                   className="w-full bg-black border border-white/20 px-4 py-3 text-white focus:border-white focus:outline-none transition-colors"
                   placeholder="your.email@example.com"
@@ -148,8 +143,6 @@ const ContactSection = () => {
                 <textarea
                   id="message"
                   name="message"
-                  value={formData.message}
-                  onChange={handleChange}
                   required
                   rows={6}
                   className="w-full bg-black border border-white/20 px-4 py-3 text-white focus:border-white focus:outline-none transition-colors resize-none"

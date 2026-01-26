@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Briefcase, Calendar } from "lucide-react";
+import Image from "next/image";
 
 interface Experience {
   title: string;
@@ -51,7 +52,14 @@ const ExperienceSection = () => {
                     </h3>
                     <div className="flex flex-wrap items-center gap-4 text-white/70">
                       <span className="flex items-center gap-2">
-                        <Briefcase className="w-4 h-4" />
+                        <Image
+                          src="/GISSLOGO.png"
+                          alt={`${exp.company} logo`}
+                          width={40}
+                          height={40}
+                          className="object-contain"
+                        />
+
                         <span>{exp.company}</span>
                       </span>
                       {exp.companyFull && (

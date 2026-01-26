@@ -94,6 +94,44 @@ const certificationsData: Certification[] = [
     logo: SiSololearn,
     category: "AI & Data",
   },
+  {
+    id: 8,
+    title: "Ultimate SEO Course 2025: Beginner to Advanced SEO with Al",
+    provider: "Udemy",
+    issueDate: "Dec 2025",
+    verifyUrl:
+      "https://www.udemy.com/certificate/UC-0a740668-97e4-4d74-abd7-5619686bcba8/",
+    logo: SiUdemy,
+    category: "SEO",
+  },
+  {
+    id: 9,
+    title: "GeoAI Essentials Workshop",
+    provider: "GIS Solutions (Pvt) Ltd",
+    issueDate: "Sep 2025",
+    verifyUrl: "#",
+    logo: Award,
+    category: "AI & Data",
+  },
+  {
+    id: 10,
+    title: "React Basics",
+    provider: "Meta",
+    issueDate: "Jun 2025",
+    verifyUrl:
+      "https://www.coursera.org/account/accomplishments/records/7CNQEUAJOEWZ",
+    logo: Award,
+    category: "Programming",
+  },
+  {
+    id: 11,
+    title: "Angular",
+    provider: "SoloLearn",
+    issueDate: "May 2025",
+    verifyUrl: "https://www.sololearn.com/certificates/CC-KT3LWRMW",
+    logo: SiSololearn,
+    category: "Programming",
+  },
 ];
 
 const CertificationsGallery = () => {

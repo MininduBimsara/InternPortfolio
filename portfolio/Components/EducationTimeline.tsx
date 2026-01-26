@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 // Define the type for a single education entry for type safety
 type EducationItem = {
@@ -6,6 +7,7 @@ type EducationItem = {
   degree: string;
   institution: string;
   details: string[];
+  image: string;
 };
 
 // Extract and structure education data from the resume
@@ -15,9 +17,10 @@ const educationHistory: EducationItem[] = [
     degree: "BSc (Hons) in Software Engineering",
     institution: "University of Kelaniya",
     details: [
-      "Current GPA: 3.85/4.0",
+      "Current GPA: 3.88/4.0",
       "Key Domains: Data Science and Machine Learning, Net-Centric Web Applications, Health Informatics",
     ],
+    image: "/Kelaniya.png",
   },
   {
     dates: "2022 - 2023",
@@ -26,12 +29,14 @@ const educationHistory: EducationItem[] = [
     details: [
       "Completed a foundational diploma focused on core IT principles and practices.",
     ],
+    image: "/esoft.png",
   },
   {
     dates: "2021",
     degree: "G.C.E. Advanced Level - Physical Science",
     institution: "Trinity College Kandy",
     details: ["Results: 3 Bs", "Z-score: 1.5781"],
+    image: "/images.png",
   },
 ];
 
@@ -53,8 +58,17 @@ const EducationTimeline = () => {
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="flex flex-col md:flex-row justify-between gap-8">
-                {/* Left side: Dates */}
+                {/* Left side: Image and Dates */}
                 <div className="w-full md:w-1/4 flex-shrink-0">
+                  <div className="mb-4">
+                    <Image
+                      src={item.image}
+                      alt={item.institution}
+                      width={120}
+                      height={120}
+                      className="rounded-lg object-contain bg-white p-2"
+                    />
+                  </div>
                   <p className="text-sm tracking-wider text-white/50 group-hover:text-black/50 transition-colors">
                     {item.dates}
                   </p>

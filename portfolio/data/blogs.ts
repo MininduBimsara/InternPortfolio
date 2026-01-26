@@ -78,4 +78,14 @@ export const blogs: Blog[] = [
     excerpt:
       "A tour of the day-to-day work of DBAs and database engineers, plus the skills that keep modern data platforms running.",
   },
+  {
+    id: 7,
+    title: "SEO Strategy Report for a Mobile Shop Website",
+    publishDate: "2025-12-29",
+    readTime: "4 min read",
+    tags: ["SEO", "Strategy", "Ecommerce"],
+    url: "https://medium.com/@minindubim/seo-strategy-report-for-a-mobile-shop-website-548dbb9059f8",
+    image: "/mobile.webp",
+    excerpt: "A Practical Guide to Ranking, Traffic, and Sales Growth",
+  },
 ];
