@@ -7,7 +7,7 @@ export const projectData: Project[] = [
     title: "EventLanka",
     category: "Full Stack MERN Platform",
     year: "2025",
-    image: "/Eventlanka.png",
+    image: "/EventLanka.png",
     description:
       "A responsive event creation and ticket booking platform for Sri Lanka. Features include a user portal, organizer dashboard, admin panel, QR e-ticketing, and secure payments.",
     techStack: [

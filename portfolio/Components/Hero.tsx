@@ -1,4 +1,4 @@
-import { Github } from "lucide-react";
+import { Github, Download } from "lucide-react";
 import Image from "next/image";
 
 interface HeroSectionProps {
@@ -84,6 +84,14 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
                   className="px-6 h-12 border border-white/30 flex items-center justify-center hover:bg-white hover:text-black transition-all text-sm tracking-wider"
                 >
                   GET IN TOUCH
+                </a>
+                <a
+                  href="https://drive.google.com/uc?export=download&id=1hSAtCexT93fsyc9tWZLb55lGh_dYK9IR"
+                  download
+                  className="px-6 h-12 border border-white/30 flex items-center justify-center gap-2 hover:bg-white hover:text-black transition-all text-sm tracking-wider"
+                >
+                  <Download className="w-4 h-4" />
+                  DOWNLOAD CV
                 </a>
               </div>
             </div>
