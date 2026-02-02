@@ -75,4 +75,67 @@ export const projectData: Project[] = [
     techStack: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3"],
     repoLink: "https://github.com/MininduBimsara/SwiftConnect.git",
   },
+  {
+    id: 5,
+    title: "MRV System",
+    category: "Environmental Data Management",
+    year: "2025",
+    image: "/mrv-system.png", // Ensure you add this image to your public folder
+    description:
+      "A government-grade Measurement, Reporting, and Verification system for tracking national GHG emissions. Features multi-sector data collection (Energy, Waste, Agriculture), IPCC-compliant calculations, and multi-language support (English, Sinhala, Tamil).",
+    techStack: [
+      "Laravel 11",
+      "Vue.js 3",
+      "Inertia.js",
+      "MySQL",
+      "Tailwind CSS",
+      "PrimeVue",
+      "ApexCharts",
+      "Leaflet",
+      "Docker",
+    ],
+    repoLink: "https://github.com/MininduBimsara/MRV-System", // Update with your actual repo link
+  },
+  {
+    id: 6,
+    title: "Complaint Management System",
+    category: "Government Service Platform",
+    year: "2026",
+    image: "/complaint-management.png", // Ensure this matches your asset name
+    description:
+      "A specialized citizen service platform for Sri Lankan Grama Niladhari divisions. It enables multi-language complaint submission, real-time status tracking, and GIS-based location mapping for administrative inquiries.",
+    techStack: [
+      "Laravel 12",
+      "Vue.js 3.4",
+      "Inertia.js 2.0",
+      "Tailwind CSS",
+      "Laravel Jetstream",
+      "Spatie Permissions",
+      "Leaflet & Esri",
+      "MySQL",
+      "Vite",
+    ],
+    repoLink: "https://github.com/MininduBimsara/Grama-Complaint-System", // Update with your actual repo link
+  },
+  {
+    id: 7,
+    title: "ArcGIS StoryMaps Competition (Frontend + API)",
+    category: "Full‑Stack Web Application",
+    year: "2026",
+    image: "/storymaps-competition.png", // Ensure this matches your asset name
+    description:
+      "A competition management platform built with Next.js 15 and a secure Node/Express API. Features include cookie-based authentication, email verification, and direct integration with the ArcGIS core for StoryMap submissions.",
+    techStack: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript 5",
+      "Tailwind CSS 4",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "@arcgis/core",
+      "Docker",
+    ],
+    repoLink: "https://github.com/MininduBimsara/arcgis-storymaps-contest.git", // Update with your actual repo link
+  },
 ];
