@@ -25,34 +25,34 @@ const BlogShowcase = () => {
   return (
     <section
       id="blog"
-      className="py-20 sm:py-32 px-4 sm:px-6 border-t border-white/10 bg-black"
+      className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 border-t border-white/10 bg-black"
     >
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-light mb-12 sm:mb-16 tracking-tight">
+        <h2 className="text-5xl sm:text-6xl md:text-7xl font-light mb-10 sm:mb-14 md:mb-16 tracking-tight">
           WRITING
         </h2>
 
-        <div className="space-y-8 sm:space-y-12">
-          <p className="text-xs sm:text-base md:text-lg text-white/70 max-w-2xl leading-relaxed">
+        <div className="space-y-6 sm:space-y-10 md:space-y-12">
+          <p className="text-sm sm:text-base md:text-lg text-white/70 max-w-2xl leading-relaxed">
             Sharing insights on backend development, database optimization, and
             security fundamentals through hands-on experience.
           </p>
 
-          <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-3 mb-12 sm:mb-16">
+          <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-3 mb-10 sm:mb-14 md:mb-16">
             {stats.map((stat) => {
               const Icon = stat.icon;
               return (
                 <div
                   key={stat.label}
-                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 border border-white/10 bg-white/5 px-3 sm:px-6 py-3 sm:py-4 text-white/80 transition-colors hover:border-white/20"
+                  className="flex items-center justify-between border border-white/10 bg-white/5 px-4 sm:px-6 py-4 text-white/80 transition-colors hover:border-white/20"
                 >
                   <div className="flex items-center gap-2 sm:gap-3">
-                    <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-white/60" />
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-white/60 flex-shrink-0" />
                     <span className="text-xs sm:text-sm text-white/60 font-light">
                       {stat.label}
                     </span>
                   </div>
-                  <span className="text-lg sm:text-xl font-light text-white">
+                  <span className="text-xl sm:text-2xl font-light text-white">
                     {stat.value}
                   </span>
                 </div>
@@ -60,7 +60,7 @@ const BlogShowcase = () => {
             })}
           </div>
 
-          <div className="grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-5 md:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {blogs.map((blog) => (
               <article
                 key={blog.id}

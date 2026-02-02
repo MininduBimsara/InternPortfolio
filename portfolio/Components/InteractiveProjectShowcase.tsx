@@ -66,18 +66,18 @@ const InteractiveProjectShowcase = ({
   return (
     <section
       id="work"
-      className="py-32 px-6 border-t border-white/10"
+      className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 border-t border-white/10"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
     >
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-light mb-12 sm:mb-16 tracking-tight">
+        <h2 className="text-5xl sm:text-6xl md:text-7xl font-light mb-10 sm:mb-14 md:mb-16 tracking-tight">
           SELECTED PROJECTS
         </h2>
 
-        <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 items-center pb-16 sm:pb-20 lg:pb-0">
           {/* Left Side: Project Image */}
           <div className="relative w-full aspect-[16/9] animate-fade-in order-2 lg:order-1">
             <Image
@@ -95,18 +95,18 @@ const InteractiveProjectShowcase = ({
           <div className="relative order-1 lg:order-2">
             <div
               key={currentProject.id}
-              className="animate-fade-in space-y-4 sm:space-y-6 lg:space-y-8"
+              className="animate-fade-in space-y-5 sm:space-y-6 lg:space-y-8"
             >
               <div>
-                <p className="text-xs sm:text-sm text-white/50 mb-1 sm:mb-2">
+                <p className="text-sm sm:text-base text-white/50 mb-2">
                   {currentProject.category} • {currentProject.year}
                 </p>
-                <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-tight">
+                <h3 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-tight">
                   {currentProject.title}
                 </h3>
               </div>
 
-              <p className="text-xs sm:text-sm md:text-base text-white/70 leading-relaxed">
+              <p className="text-sm sm:text-base md:text-lg text-white/70 leading-relaxed">
                 {currentProject.description}
               </p>
 
@@ -114,24 +114,22 @@ const InteractiveProjectShowcase = ({
                 {currentProject.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="bg-white/10 text-white/80 px-2 sm:px-3 py-1 text-xs rounded-full"
+                    className="bg-white/10 text-white/80 px-3 py-1.5 text-xs sm:text-sm rounded-full"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
 
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 pt-2 sm:pt-4">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2 sm:pt-4">
                 {currentProject.liveLink && (
                   <a
                     href={currentProject.liveLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 sm:px-6 h-10 sm:h-12 border border-white/30 hover:border-white hover:scale-105 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200 text-xs sm:text-sm tracking-wider whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 px-6 h-12 border border-white/30 hover:border-white hover:scale-105 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200 text-sm tracking-wider whitespace-nowrap touch-manipulation"
                   >
-                    <ExternalLink className="w-3 h-3 sm:w-4 sm:h-4" />{" "}
-                    <span className="hidden sm:inline">LIVE DEMO</span>
-                    <span className="sm:hidden">DEMO</span>
+                    <ExternalLink className="w-4 h-4" /> LIVE DEMO
                   </a>
                 )}
                 {currentProject.repoLink && (
@@ -139,29 +137,29 @@ const InteractiveProjectShowcase = ({
                     href={currentProject.repoLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 sm:w-12 sm:h-12 border border-white/30 flex items-center justify-center hover:border-white hover:scale-110 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200"
+                    className="w-full sm:w-12 h-12 border border-white/30 flex items-center justify-center hover:border-white hover:scale-110 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200 touch-manipulation"
                   >
-                    <Github className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <Github className="w-5 h-5" />
                   </a>
                 )}
               </div>
             </div>
 
             {/* Carousel Controls */}
-            <div className="absolute -bottom-16 sm:-bottom-14 lg:-bottom-16 right-0 flex items-center gap-2">
+            <div className="flex items-center justify-center sm:justify-end gap-3 mt-8 sm:mt-10 lg:absolute lg:-bottom-16 lg:right-0">
               <button
                 onClick={handlePrev}
-                className="w-10 h-10 sm:w-12 sm:h-12 border border-white/30 flex items-center justify-center hover:border-white hover:scale-110 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200"
+                className="w-12 h-12 border border-white/30 flex items-center justify-center hover:border-white hover:scale-110 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200 touch-manipulation active:scale-95"
                 aria-label="Previous Project"
               >
-                <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+                <ArrowLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={handleNext}
-                className="w-10 h-10 sm:w-12 sm:h-12 border border-white/30 flex items-center justify-center hover:border-white hover:scale-110 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200"
+                className="w-12 h-12 border border-white/30 flex items-center justify-center hover:border-white hover:scale-110 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200 touch-manipulation active:scale-95"
                 aria-label="Next Project"
               >
-                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                <ArrowRight className="w-5 h-5" />
               </button>
             </div>
           </div>

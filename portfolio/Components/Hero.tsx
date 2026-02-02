@@ -97,7 +97,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
               </div>
             </div>
             <div
-              className="relative animate-fade-in hidden sm:block"
+              className="relative animate-fade-in"
               style={{ animationDelay: "200ms" }}
             >
               <Image
@@ -105,7 +105,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
                 alt="Portfolio"
                 width={800}
                 height={800}
-                className="w-full rounded-sm"
+                className="w-full rounded-sm max-w-md mx-auto lg:max-w-full aspect-[3/4] object-cover"
                 priority
               />
             </div>

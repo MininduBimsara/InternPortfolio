@@ -43,7 +43,7 @@ const Footer = () => {
               <Github className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
             </a>
             <a
-              href="https://linkedin.com/in/minindu-bimsara"
+              href="https://www.linkedin.com/in/minindu-abeywardena"
               target="_blank"
               rel="noopener noreferrer"
               className="w-12 h-12 border border-white/10 rounded-lg flex items-center justify-center transition-all duration-300 hover:border-white/30 hover:bg-white/5 text-white/60 hover:text-white group"
