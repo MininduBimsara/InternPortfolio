@@ -138,44 +138,46 @@ const CertificationsGallery = () => {
   return (
     <section
       id="certifications"
-      className="py-32 px-6 border-t border-white/10 bg-black"
+      className="py-20 sm:py-32 px-4 sm:px-6 border-t border-white/10 bg-black"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-          <h2 className="text-6xl md:text-7xl tracking-tight text-white">
+        <div className="flex flex-col gap-4 sm:gap-6 sm:flex-row sm:items-end sm:justify-between mb-12 sm:mb-16">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white">
             CERTIFICATIONS
           </h2>
 
-          <div className="flex items-center gap-2 px-4 py-2 border border-white/30">
-            <Award className="w-5 h-5" />
-            <span className="text-sm">
+          <div className="flex items-center gap-2 px-3 sm:px-4 py-2 border border-white/30 w-fit">
+            <Award className="w-4 h-4 sm:w-5 sm:h-5" />
+            <span className="text-xs sm:text-sm">
               {certificationsData.length} Verified
             </span>
           </div>
         </div>
 
         {/* Certifications Grid */}
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {certificationsData.map((cert, index) => (
             <a
               key={cert.id}
               href={cert.verifyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative p-6 border border-white/10 transition-all duration-300 bg-black hover:border-white hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+              className="group relative p-4 sm:p-6 border border-white/10 transition-all duration-300 bg-black hover:border-white hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]"
               style={{ animationDelay: `${index * 50}ms` }}
             >
               {/* Category badge */}
-              <div className="inline-flex items-center gap-2 px-2 py-1 mb-4 text-xs border border-white/50 opacity-60 group-hover:opacity-100 group-hover:border-white">
+              <div className="inline-flex items-center gap-2 px-2 py-1 mb-3 sm:mb-4 text-xs border border-white/50 opacity-60 group-hover:opacity-100 group-hover:border-white">
                 <CheckCircle className="w-3 h-3" />
                 {cert.category}
               </div>
 
-              <h3 className="text-xl mb-2">{cert.title}</h3>
+              <h3 className="text-sm sm:text-lg md:text-xl mb-2 line-clamp-2">
+                {cert.title}
+              </h3>
 
-              <div className="flex items-center justify-between mt-4 pt-4 border-t border-white/20 group-hover:border-t-white/40">
+              <div className="flex items-start justify-between gap-2 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-white/20 group-hover:border-t-white/40">
                 <div>
-                  <p className="text-sm opacity-60 group-hover:opacity-100">
+                  <p className="text-xs sm:text-sm opacity-60 group-hover:opacity-100">
                     {cert.provider}
                   </p>
                   <p className="text-xs opacity-40 group-hover:opacity-70">
@@ -183,7 +185,7 @@ const CertificationsGallery = () => {
                   </p>
                 </div>
 
-                <ExternalLink className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 opacity-30 group-hover:opacity-100" />
+                <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 opacity-30 group-hover:opacity-100 flex-shrink-0" />
               </div>
             </a>
           ))}

@@ -80,7 +80,7 @@ export const projectData: Project[] = [
     title: "MRV System",
     category: "Environmental Data Management",
     year: "2025",
-    image: "/mrv-system.png", // Ensure you add this image to your public folder
+    image: "/mrv.png", // Ensure you add this image to your public folder
     description:
       "A government-grade Measurement, Reporting, and Verification system for tracking national GHG emissions. Features multi-sector data collection (Energy, Waste, Agriculture), IPCC-compliant calculations, and multi-language support (English, Sinhala, Tamil).",
     techStack: [
@@ -122,7 +122,7 @@ export const projectData: Project[] = [
     title: "ArcGIS StoryMaps Competition (Frontend + API)",
     category: "Full‑Stack Web Application",
     year: "2026",
-    image: "/storymaps-competition.png", // Ensure this matches your asset name
+    image: "/storymap.png", // Ensure this matches your asset name
     description:
       "A competition management platform built with Next.js 15 and a secure Node/Express API. Features include cookie-based authentication, email verification, and direct integration with the ArcGIS core for StoryMap submissions.",
     techStack: [
