@@ -40,8 +40,8 @@ const ContactSection = () => {
             <div>
               <p className="text-lg text-white/70 leading-relaxed mb-8">
                 Have a project in mind or want to collaborate? Feel free to
-                reach out. I'm always open to discussing new opportunities and
-                interesting ideas.
+                reach out. I&apos;m always open to discussing new opportunities
+                and interesting ideas.
               </p>
               <div className="w-24 h-px bg-white/30" />
             </div>

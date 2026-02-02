@@ -16,14 +16,20 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://mininduabeywardena.xyz"),
   title: {
-    default: "Minindu Abeywardena | Software Engineer Portfolio",
+    default: "Minindu Abeywardena | Intern Software Engineer Portfolio",
     template: "%s | Minindu Abeywardena",
   },
   description:
     "Minindu Abeywardena - Intern Software Engineer specializing in full-stack development, modern web technologies, and creating pixel-perfect user interfaces. Explore my projects, experience, and technical skills.",
   keywords: [
     "Minindu Abeywardena",
-    "Software Engineer",
+    "Minindu",
+    "Abeywardena",
+    "Bimsara",
+    "Minindu Bimsara",
+    "Bimsara Abeywardena",
+    "Intern Software Engineer",
+    "Intern",
     "Full Stack Developer",
     "Web Developer",
     "React Developer",

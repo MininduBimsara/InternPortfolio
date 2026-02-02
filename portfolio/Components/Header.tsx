@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
@@ -13,13 +12,18 @@ const Header: React.FC<HeaderProps> = ({ scrollY: externalScrollY }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    if (typeof externalScrollY === "number") {
+      setScrolled(externalScrollY > 50);
+      return;
+    }
+
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [externalScrollY]);
 
   const navItems = [
     { label: "Skills", href: "#skills" },
@@ -62,11 +66,12 @@ const Header: React.FC<HeaderProps> = ({ scrollY: externalScrollY }) => {
 
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-3">
-            <a className="hidden sm:inline text-sm tracking-wider text-white/80"
-            href="#hero">
+            <a
+              className="hidden sm:inline text-sm tracking-wider text-white/80"
+              href="#hero"
+            >
               Minindu Bimsara
             </a>
-            
           </div>
 
           {/* Mobile Menu Button */}
