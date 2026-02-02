@@ -12,18 +12,17 @@ const Header: React.FC<HeaderProps> = ({ scrollY: externalScrollY }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (typeof externalScrollY === "number") {
-      setScrolled(externalScrollY > 50);
-      return;
-    }
-
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [externalScrollY]);
+  }, []);
+
+  const isScrolled =
+    typeof externalScrollY === "number" ? externalScrollY > 50 : scrolled;
 
   const navItems = [
     { label: "Skills", href: "#skills" },
@@ -37,7 +36,7 @@ const Header: React.FC<HeaderProps> = ({ scrollY: externalScrollY }) => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
+        isScrolled
           ? "bg-black/80 backdrop-blur-md border-b border-white/10"
           : "bg-transparent"
       }`}
