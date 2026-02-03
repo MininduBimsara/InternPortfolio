@@ -49,7 +49,7 @@ const InteractiveProjectShowcase = ({
       setCurrentIndex((prevIndex) =>
         prevIndex === projects.length - 1 ? 0 : prevIndex + 1,
       );
-    }, 5000); // advance every 5s
+    }, 6000); // advance every 6s (increased from 5s for better UX)
     return () => clearInterval(id);
   }, [isPaused, projects.length]);
 
@@ -86,7 +86,10 @@ const InteractiveProjectShowcase = ({
               alt={currentProject.title}
               fill
               className="object-cover rounded-sm"
-              priority
+              priority={currentIndex === 0}
+              loading={currentIndex === 0 ? "eager" : "lazy"}
+              quality={85}
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 50vw"
             />
             <div className="absolute inset-0 bg-black/30"></div>
           </div>

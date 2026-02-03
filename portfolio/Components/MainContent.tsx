@@ -1,18 +1,46 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import Header from "./Header";
 import HeroSection from "./Hero";
-import TechSkillsCarousel from "./TechSkillsCarousel";
-import InteractiveProjectShowcase from "./InteractiveProjectShowcase";
-import ExperienceSection from "./ExperienceSection";
-import EducationTimeline from "./EducationTimeline";
-import CertificationsGallery from "./CertificationsGallery";
-import BlogShowcase from "./BlogShowcase";
-import ContactSection from "./ContactSection";
-import Footer from "./Footer";
-import ScrollingHeroImage from "./ScrollingHeroImage";
 import { projectData } from "@/data/projects";
+
+// Dynamic imports for below-the-fold components to reduce initial bundle size
+const TechSkillsCarousel = dynamic(() => import("./TechSkillsCarousel"), {
+  loading: () => <div className="py-24 animate-pulse bg-white/5" />,
+});
+
+const InteractiveProjectShowcase = dynamic(
+  () => import("./InteractiveProjectShowcase"),
+  {
+    loading: () => <div className="py-32 animate-pulse bg-white/5" />,
+  },
+);
+
+const ExperienceSection = dynamic(() => import("./ExperienceSection"), {
+  loading: () => <div className="py-32 animate-pulse bg-white/5" />,
+});
+
+const EducationTimeline = dynamic(() => import("./EducationTimeline"), {
+  loading: () => <div className="py-32 animate-pulse bg-white/5" />,
+});
+
+const CertificationsGallery = dynamic(() => import("./CertificationsGallery"), {
+  loading: () => <div className="py-32 animate-pulse bg-white/5" />,
+});
+
+const BlogShowcase = dynamic(() => import("./BlogShowcase"), {
+  loading: () => <div className="py-32 animate-pulse bg-white/5" />,
+});
+
+const ContactSection = dynamic(() => import("./ContactSection"), {
+  loading: () => <div className="py-32 animate-pulse bg-white/5" />,
+});
+
+const Footer = dynamic(() => import("./Footer"));
+
+const ScrollingHeroImage = dynamic(() => import("./ScrollingHeroImage"));
 
 const MainContent = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -20,11 +48,20 @@ const MainContent = () => {
 
   useEffect(() => {
     setIsMounted(true);
+
+    // Throttle scroll events for better performance
+    let ticking = false;
     const handleScroll = () => {
-      setScrollY(window.scrollY);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setScrollY(window.scrollY);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 

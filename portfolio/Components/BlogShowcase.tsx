@@ -73,8 +73,8 @@ const BlogShowcase = () => {
                     fill
                     sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className="object-cover transition duration-700 group-hover:scale-105"
-                    priority={blog.id <= 2}
-                    unoptimized
+                    loading={blog.id <= 3 ? "eager" : "lazy"}
+                    quality={80}
                   />
                   <div className="absolute inset-0 bg-black/40" />
                   <div className="absolute bottom-3 left-3 flex items-center gap-3 text-xs text-white/80">

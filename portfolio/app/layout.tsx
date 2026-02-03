@@ -110,6 +110,7 @@ export default function RootLayout({
     sameAs: [
       "https://github.com/MininduBimsara",
       "https://www.linkedin.com/in/minindu-abeywardena",
+      "https://twitter.com/MininduBimsara",
     ],
     knowsAbout: [
       "Software Development",
@@ -126,6 +127,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <meta name="theme-color" content="#000000" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

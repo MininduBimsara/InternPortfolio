@@ -101,7 +101,7 @@ export const projectData: Project[] = [
     title: "Complaint Management System",
     category: "Government Service Platform",
     year: "2026",
-    image: "/complaint-management.png", // Ensure this matches your asset name
+    image: "/cms.png", // Ensure this matches your asset name
     description:
       "A specialized citizen service platform for Sri Lankan Grama Niladhari divisions. It enables multi-language complaint submission, real-time status tracking, and GIS-based location mapping for administrative inquiries.",
     techStack: [
