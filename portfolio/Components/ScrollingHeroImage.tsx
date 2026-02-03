@@ -156,7 +156,7 @@ const ScrollingHeroImage: React.FC<ScrollingHeroImageProps> = ({
 
   return (
     <div
-      className="fixed z-[100] overflow-hidden"
+      className="fixed z-[100] overflow-hidden hidden lg:block"
       style={{
         width: `${currentSize}px`,
         height: `${currentSize}px`,

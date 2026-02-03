@@ -10,8 +10,10 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ scrollY: externalScrollY }) => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
@@ -23,6 +25,31 @@ const Header: React.FC<HeaderProps> = ({ scrollY: externalScrollY }) => {
 
   const isScrolled =
     typeof externalScrollY === "number" ? externalScrollY > 50 : scrolled;
+
+  if (!isMounted) {
+    return (
+      <header className="fixed top-0 left-0 right-0 z-50 bg-transparent">
+        <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+          <a href="#" className="text-xl font-light tracking-tight"></a>
+          <ul className="hidden md:flex items-center gap-8"></ul>
+          <div className="flex items-center gap-4">
+            <a
+              className="hidden sm:inline text-sm tracking-wider text-white/80"
+              href="#hero"
+            >
+              Minindu Bimsara
+            </a>
+            <button
+              className="md:hidden w-10 h-10 border border-white/30 flex items-center justify-center"
+              aria-label="Toggle menu"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+          </div>
+        </nav>
+      </header>
+    );
+  }
 
   const navItems = [
     { label: "Skills", href: "#skills" },
