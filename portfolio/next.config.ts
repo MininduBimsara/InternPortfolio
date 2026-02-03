@@ -24,12 +24,10 @@ const nextConfig: NextConfig = {
 
   // Performance optimizations
   reactStrictMode: true,
-  swcMinify: true,
 
-  // Power optimizations
+  // Remove X-Powered-By header
   poweredByHeader: false,
 
-  // Security headers
   async headers() {
     return [
       {
