@@ -13,6 +13,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://mininduabeywardena.xyz"),
   title: {
@@ -88,9 +90,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://mininduabeywardena.xyz",
   },
-  verification: {
-    google: "your-google-verification-code",
-  },
+  verification: googleSiteVerification
+    ? {
+        google: googleSiteVerification,
+      }
+    : undefined,
 };
 
 export default function RootLayout({
