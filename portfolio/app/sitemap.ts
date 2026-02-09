@@ -3,7 +3,7 @@ import { MetadataRoute } from "next";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://mininduabeywardena.xyz";
+  const baseUrl = "https://www.mininduabeywardena.xyz";
   const lastModified = new Date().toISOString().split("T")[0];
 
   return [

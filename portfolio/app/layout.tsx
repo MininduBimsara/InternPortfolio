@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mininduabeywardena.xyz"),
+  metadataBase: new URL("https://www.mininduabeywardena.xyz"),
   title: {
     default: "Minindu Abeywardena | Intern Software Engineer Portfolio",
     template: "%s | Minindu Abeywardena",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://mininduabeywardena.xyz",
+    url: "https://www.mininduabeywardena.xyz",
     siteName: "Minindu Abeywardena Portfolio",
     title: "Minindu Abeywardena | Intern Software Engineer Portfolio",
     description:
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://mininduabeywardena.xyz",
+    canonical: "https://www.mininduabeywardena.xyz",
   },
   verification: googleSiteVerification
     ? {
@@ -106,8 +106,8 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Minindu Abeywardena",
-    url: "https://mininduabeywardena.xyz",
-    image: "https://mininduabeywardena.xyz/newblack.png",
+    url: "https://www.mininduabeywardena.xyz",
+    image: "https://www.mininduabeywardena.xyz/newblack.png",
     jobTitle: "Intern Software Engineer",
     description:
       "Intern Software Engineer specializing in full-stack development and modern web technologies",

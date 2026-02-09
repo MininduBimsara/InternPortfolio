@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
         crawlDelay: 1,
       },
     ],
-    sitemap: "https://mininduabeywardena.xyz/sitemap.xml",
-    host: "https://mininduabeywardena.xyz",
+    sitemap: "https://www.mininduabeywardena.xyz/sitemap.xml",
+    host: "www.mininduabeywardena.xyz",
   };
 }
