@@ -58,17 +58,16 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
               <div className="space-y-4">
                 <div className="w-12 h-px bg-white" />
                 <h1 className="text-7xl md:text-8xl font-light tracking-tighter leading-none">
-                  DESIGN
+                  CRAFT
                   <br />
-                  <span className="font-bold">DEVELOP</span>
+                  <span className="font-bold">BUILD</span>
                   <br />
-                  DELIVER
+                  SCALE
                 </h1>
                 <div className="w-12 h-px bg-white" />
               </div>
               <p className="text-lg text-white/70 max-w-md leading-relaxed">
-                Intern Software Engineer crafting pixel-perfect interfaces and
-                elegant code.
+                Transforming ideas into production-ready applications
               </p>
               <div className="flex items-center gap-4 pt-4">
                 <a

@@ -16,12 +16,13 @@ const experiences: Experience[] = [
   {
     title: "Software Engineer Intern",
     company: "GIS Solutions (Pvt) Ltd",
-    companyFull: "Member of Just In Time Group",
+    companyFull: "Member of Agility Innovation Group",
     period: "09/2025 – Present",
     description: [
-      "Joining the team at Sri Lanka's official Esri distributor to develop solutions using Geographic Information Systems (GIS) technologies.",
-      "Contributing to enterprise-level software projects involved in geospatial data processing and visualization.",
-      "Collaborating with cross-functional teams to deliver scalable software solutions for organizational clients.",
+      "Developing and maintaining the Sri Lanka Climate Action Platform (MRV System), a national-level system supporting Sri Lanka's Paris Agreement commitments (srilankamrvportal.gov.lk).",
+      "Developed the Integrated Opportunity Management System (IOMS) using Vue.js 3 and Laravel 12 supporting real-time dashboards, RBAC, deployment workflows and automated email notifications.",
+      "Leveraged Laravel scheduling and queues for efficient background processing and automated notifications.",
+      "Participated in requirement analysis and development of the Disaster Complaint Management System for UNICEF Sri Lanka and the National Disaster Relief Services Centre (NDRSC), with multilingual support, GIS-based location mapping, and complaint tracking.",
     ],
   },
 ];

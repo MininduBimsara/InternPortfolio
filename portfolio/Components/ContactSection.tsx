@@ -20,7 +20,7 @@ const ContactSection = () => {
       icon: Linkedin,
       label: "LinkedIn",
       value: "minindu-bimsara",
-      href: "https://linkedin.com/in/minindu-bimsara",
+      href: "www.linkedin.com/in/minindu-abeywardena",
     },
   ];
 
