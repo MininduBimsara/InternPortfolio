@@ -54,8 +54,8 @@ const TechSkillsCarousel = () => {
               "linear-gradient(to right, transparent, white 10%, white 90%, transparent)",
           }}
         >
-          {/* Slower scroll - 90s duration */}
-          <div className="flex w-max animate-[scroll_90s_linear_infinite]">
+          {/* Seamless loop: list is doubled, animation shifts by half */}
+          <div className="flex w-max animate-scroll-loop">
             {extendedSkills.map((skillName, index) => (
               <div
                 key={index}

@@ -8,6 +8,15 @@
   }
 }
 
+@keyframes scroll-loop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 /* Fade in animation with hardware acceleration */
 @keyframes fadeIn {
   from {
@@ -23,4 +32,9 @@
 .animate-fade-in {
   animation: fadeIn 0.6s ease-out forwards;
   will-change: opacity, transform;
+}
+
+.animate-scroll-loop {
+  animation: scroll-loop 90s linear infinite;
+  will-change: transform;
 }

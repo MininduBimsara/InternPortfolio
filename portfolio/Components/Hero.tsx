@@ -58,11 +58,11 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
               <div className="space-y-4">
                 <div className="w-12 h-px bg-white" />
                 <h1 className="text-7xl md:text-8xl font-light tracking-tighter leading-none">
-                  CRAFT
+                  DESIGN
                   <br />
-                  <span className="font-bold">BUILD</span>
+                  <span className="font-bold">DEVELOP</span>
                   <br />
-                  SCALE
+                  DELIVER
                 </h1>
                 <div className="w-12 h-px bg-white" />
               </div>
