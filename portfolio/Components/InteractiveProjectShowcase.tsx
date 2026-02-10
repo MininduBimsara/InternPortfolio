@@ -55,7 +55,7 @@ const InteractiveProjectShowcase = ({
 
   if (!projects || projects.length === 0) {
     return (
-      <section id="work" className="py-32 px-6">
+      <section id="work" className="py-16 sm:py-24 md:py-32 px-4 sm:px-6">
         <p>No projects to display.</p>
       </section>
     );
@@ -73,11 +73,11 @@ const InteractiveProjectShowcase = ({
       onBlur={() => setIsPaused(false)}
     >
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-5xl sm:text-6xl md:text-7xl font-light mb-10 sm:mb-14 md:mb-16 tracking-tight">
+        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-10 sm:mb-14 md:mb-16 tracking-tight">
           SELECTED PROJECTS
         </h2>
 
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 items-center pb-16 sm:pb-20 lg:pb-0">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 items-start lg:items-center pb-16 sm:pb-20 lg:pb-0">
           {/* Left Side: Project Image */}
           <div className="relative w-full aspect-[16/9] animate-fade-in order-2 lg:order-1">
             <Image
@@ -149,7 +149,7 @@ const InteractiveProjectShowcase = ({
             </div>
 
             {/* Carousel Controls */}
-            <div className="flex items-center justify-center sm:justify-end gap-3 mt-8 sm:mt-10 lg:absolute lg:-bottom-16 lg:right-0">
+            <div className="flex items-center justify-center sm:justify-start lg:justify-end gap-3 mt-8 sm:mt-10 lg:absolute lg:-bottom-16 lg:right-0">
               <button
                 onClick={handlePrev}
                 className="w-12 h-12 border border-white/30 flex items-center justify-center hover:border-white hover:scale-110 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-200 touch-manipulation active:scale-95"

@@ -48,7 +48,7 @@ const EducationTimeline = () => {
       className="py-20 sm:py-32 px-4 sm:px-6 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-light mb-12 sm:mb-16 tracking-tight text-white">
+        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-12 sm:mb-16 tracking-tight text-white">
           EDUCATION
         </h2>
 
@@ -60,9 +60,9 @@ const EducationTimeline = () => {
               className="bg-black p-4 sm:p-6 md:p-8 lg:p-12 border border-white/10 hover:border-white hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] transition-all group cursor-pointer"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              <div className="flex flex-col gap-6 sm:gap-8">
+              <div className="flex flex-col sm:flex-row gap-6 sm:gap-8">
                 {/* Left side: Image and Dates */}
-                <div className="w-full sm:w-1/4">
+                <div className="w-full sm:w-auto flex-shrink-0">
                   <div className="mb-4">
                     <Image
                       src={item.image}
@@ -78,7 +78,7 @@ const EducationTimeline = () => {
                 </div>
 
                 {/* Right side: Details */}
-                <div className="w-full">
+                <div className="w-full flex-1">
                   <h3 className="text-xl sm:text-2xl md:text-3xl font-light tracking-tight text-white transition-colors">
                     {item.degree}
                   </h3>

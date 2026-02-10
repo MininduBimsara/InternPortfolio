@@ -28,7 +28,7 @@ const BlogShowcase = () => {
       className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 border-t border-white/10 bg-black"
     >
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-5xl sm:text-6xl md:text-7xl font-light mb-10 sm:mb-14 md:mb-16 tracking-tight">
+        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-10 sm:mb-14 md:mb-16 tracking-tight">
           WRITING
         </h2>
 
@@ -44,7 +44,7 @@ const BlogShowcase = () => {
               return (
                 <div
                   key={stat.label}
-                  className="flex items-center justify-between border border-white/10 bg-white/5 px-4 sm:px-6 py-4 text-white/80 transition-colors hover:border-white/20"
+                  className="flex flex-col sm:flex-row items-start sm:items-center justify-between border border-white/10 bg-white/5 px-4 sm:px-6 py-4 text-white/80 transition-colors hover:border-white/20 gap-3 sm:gap-0"
                 >
                   <div className="flex items-center gap-2 sm:gap-3">
                     <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-white/60 flex-shrink-0" />
@@ -64,7 +64,7 @@ const BlogShowcase = () => {
             {blogs.map((blog) => (
               <article
                 key={blog.id}
-                className="group overflow-hidden border border-white/10 bg-black transition-colors hover:border-white/30"
+                className="group overflow-hidden border border-white/10 bg-black transition-colors hover:border-white/30 flex flex-col h-full"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-gray-900">
                   <Image
@@ -88,7 +88,7 @@ const BlogShowcase = () => {
                   </div>
                 </div>
 
-                <div className="space-y-4 p-6">
+                <div className="space-y-4 p-6 flex flex-col flex-1">
                   <h3 className="text-lg font-light text-white tracking-tight leading-tight">
                     {blog.title}
                   </h3>
@@ -112,7 +112,7 @@ const BlogShowcase = () => {
                     href={blog.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white pt-2"
+                    className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white pt-2 mt-auto"
                   >
                     <span className="tracking-wide">READ ARTICLE</span>
                     <ArrowUpRight className="h-4 w-4" />

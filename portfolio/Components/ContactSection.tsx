@@ -30,7 +30,7 @@ const ContactSection = () => {
       className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 border-t border-white/10 bg-black"
     >
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-5xl sm:text-6xl md:text-7xl font-light mb-10 sm:mb-14 md:mb-16 tracking-tight">
+        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-10 sm:mb-14 md:mb-16 tracking-tight">
           GET IN TOUCH
         </h2>
 
@@ -38,7 +38,7 @@ const ContactSection = () => {
           {/* Left: Contact Info */}
           <div className="space-y-6 sm:space-y-10 md:space-y-12">
             <div>
-              <p className="text-base sm:text-lg md:text-xl text-white/70 leading-relaxed mb-6 sm:mb-8">
+              <p className="text-sm sm:text-base md:text-lg text-white/70 leading-relaxed mb-6 sm:mb-8">
                 Have a project in mind or want to collaborate? Feel free to
                 reach out. I&apos;m always open to discussing new opportunities
                 and interesting ideas.
@@ -55,16 +55,16 @@ const ContactSection = () => {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 border border-white/10 bg-white/5 p-4 sm:p-5 hover:border-white/50 hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all touch-manipulation"
+                    className="group flex items-center gap-3 sm:gap-4 border border-white/10 bg-white/5 p-3 sm:p-4 md:p-5 hover:border-white/50 hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all touch-manipulation"
                   >
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 border border-white/20 flex items-center justify-center group-hover:border-white group-hover:scale-110 transition-all flex-shrink-0">
-                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 border border-white/20 flex items-center justify-center group-hover:border-white group-hover:scale-110 transition-all flex-shrink-0">
+                      <Icon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs sm:text-sm text-white/50 tracking-wider uppercase mb-1">
+                      <p className="text-xs sm:text-sm text-white/50 tracking-wider uppercase mb-0.5 sm:mb-1">
                         {item.label}
                       </p>
-                      <p className="text-sm sm:text-base text-white/80 font-light truncate">
+                      <p className="text-xs sm:text-sm md:text-base text-white/80 font-light truncate">
                         {item.value}
                       </p>
                     </div>
@@ -82,7 +82,7 @@ const ContactSection = () => {
             <form
               action="https://formsubmit.co/minindubim@gmail.com"
               method="POST"
-              className="space-y-5 sm:space-y-6"
+              className="space-y-4 sm:space-y-5 md:space-y-6"
             >
               <input
                 type="hidden"
@@ -113,7 +113,7 @@ const ContactSection = () => {
                   id="name"
                   name="name"
                   required
-                  className="w-full bg-black border border-white/20 px-4 py-3 sm:py-4 text-sm sm:text-base text-white focus:border-white focus:outline-none transition-colors"
+                  className="w-full bg-black border border-white/20 px-3 sm:px-4 py-2 sm:py-3 text-sm text-white focus:border-white focus:outline-none transition-colors"
                   placeholder="Your name"
                 />
               </div>
@@ -130,7 +130,7 @@ const ContactSection = () => {
                   id="email"
                   name="email"
                   required
-                  className="w-full bg-black border border-white/20 px-4 py-3 sm:py-4 text-sm sm:text-base text-white focus:border-white focus:outline-none transition-colors"
+                  className="w-full bg-black border border-white/20 px-3 sm:px-4 py-2 sm:py-3 text-sm text-white focus:border-white focus:outline-none transition-colors"
                   placeholder="your.email@example.com"
                 />
               </div>
@@ -146,15 +146,15 @@ const ContactSection = () => {
                   id="message"
                   name="message"
                   required
-                  rows={5}
-                  className="w-full bg-black border border-white/20 px-4 py-3 sm:py-4 text-sm sm:text-base text-white focus:border-white focus:outline-none transition-colors resize-none"
+                  rows={4}
+                  className="w-full bg-black border border-white/20 px-3 sm:px-4 py-2 sm:py-3 text-sm text-white focus:border-white focus:outline-none transition-colors resize-none"
                   placeholder="Your message..."
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full h-12 sm:h-14 border border-white/30 flex items-center justify-center gap-2 hover:border-white hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all text-sm sm:text-base tracking-wider group touch-manipulation active:scale-100"
+                className="w-full h-11 sm:h-12 md:h-14 border border-white/30 flex items-center justify-center gap-2 hover:border-white hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all text-xs sm:text-sm md:text-base tracking-wider group touch-manipulation active:scale-100"
               >
                 <span>SEND MESSAGE</span>
                 <Send className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1" />

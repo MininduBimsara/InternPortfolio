@@ -29,6 +29,16 @@
   }
 }
 
+/* Skeleton loading shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
 .animate-fade-in {
   animation: fadeIn 0.6s ease-out forwards;
   will-change: opacity, transform;
@@ -37,4 +47,9 @@
 .animate-scroll-loop {
   animation: scroll-loop 90s linear infinite;
   will-change: transform;
+}
+
+.animate-pulse {
+  animation: shimmer 2s infinite;
+  background-size: 1000px 100%;
 }

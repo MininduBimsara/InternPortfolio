@@ -162,21 +162,21 @@ const CertificationsGallery = () => {
               href={cert.verifyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative p-4 sm:p-6 border border-white/10 transition-all duration-300 bg-black hover:border-white hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+              className="group relative p-4 sm:p-6 border border-white/10 transition-all duration-300 bg-black hover:border-white hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] flex flex-col h-full"
               style={{ animationDelay: `${index * 50}ms` }}
             >
               {/* Category badge */}
-              <div className="inline-flex items-center gap-2 px-2 py-1 mb-3 sm:mb-4 text-xs border border-white/50 opacity-60 group-hover:opacity-100 group-hover:border-white">
+              <div className="inline-flex items-center gap-2 px-2 py-1 mb-3 sm:mb-4 text-xs border border-white/50 opacity-60 group-hover:opacity-100 group-hover:border-white w-fit">
                 <CheckCircle className="w-3 h-3" />
                 {cert.category}
               </div>
 
-              <h3 className="text-sm sm:text-lg md:text-xl mb-2 line-clamp-2">
+              <h3 className="text-sm sm:text-lg md:text-xl mb-2 line-clamp-2 flex-1">
                 {cert.title}
               </h3>
 
               <div className="flex items-start justify-between gap-2 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-white/20 group-hover:border-t-white/40">
-                <div>
+                <div className="flex-1">
                   <p className="text-xs sm:text-sm opacity-60 group-hover:opacity-100">
                     {cert.provider}
                   </p>
