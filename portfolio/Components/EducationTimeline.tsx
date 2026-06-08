@@ -1,9 +1,7 @@
 import React from "react";
 import Image from "next/image";
-import { Bebas_Neue } from "next/font/google";
+import { bebasNeue } from "@/app/fonts";
 import { MapPin, GraduationCap, Star } from "lucide-react";
-
-const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 
 type EducationItem = {
   dates: string;

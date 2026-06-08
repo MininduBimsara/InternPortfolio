@@ -1,15 +1,13 @@
 "use client";
 
 import { Mail, Github, Linkedin, Send } from "lucide-react";
-import { Bebas_Neue } from "next/font/google";
-
-const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"] });
+import { bebasNeue } from "@/app/fonts";
 
 const ContactSection = () => {
   const contactInfo = [
     { icon: Mail, label: "Email", value: "minindubim@gmail.com", href: "mailto:minindubim@gmail.com" },
     { icon: Github, label: "GitHub", value: "MininduBimsara", href: "https://github.com/MininduBimsara" },
-    { icon: Linkedin, label: "LinkedIn", value: "minindu-bimsara", href: "www.linkedin.com/in/minindu-abeywardena" },
+    { icon: Linkedin, label: "LinkedIn", value: "minindu-abeywardena", href: "https://www.linkedin.com/in/minindu-abeywardena" },
   ];
 
   return (

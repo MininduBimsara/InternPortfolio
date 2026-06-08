@@ -98,8 +98,7 @@ const Header: React.FC<HeaderProps> = ({ scrollY: externalScrollY }) => {
               </a>
             </li>
           ))}
-          {/* Amber Dot Status Indicator */}
-          <li className="w-2.5 h-2.5 rounded-full bg-amber-600 animate-pulse ml-2" />
+          
         </ul>
 
         <div className="flex items-center gap-2 sm:gap-4">

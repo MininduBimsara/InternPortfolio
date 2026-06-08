@@ -1,9 +1,7 @@
 "use client";
 
 import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
-import { Bebas_Neue } from "next/font/google";
-
-const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"] });
+import { bebasNeue } from "@/app/fonts";
 
 const Footer = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });

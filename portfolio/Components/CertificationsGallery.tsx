@@ -2,12 +2,10 @@
 
 import React from "react";
 import { ExternalLink, Award, ShieldCheck } from "lucide-react";
-import { Bebas_Neue } from "next/font/google";
+import { bebasNeue } from "@/app/fonts";
 import {
   SiUdemy, SiAmazon, SiGithub, SiSololearn, SiMiro, SiImdb,
 } from "react-icons/si";
-
-const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 
 type Certification = {
   id: number;

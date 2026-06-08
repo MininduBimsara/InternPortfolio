@@ -4,9 +4,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
-import { Bebas_Neue } from "next/font/google";
-
-const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"] });
+import { bebasNeue } from "@/app/fonts";
 
 export type Project = {
   id: number;

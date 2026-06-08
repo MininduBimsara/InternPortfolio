@@ -1,9 +1,7 @@
 import { ArrowUpRight, Calendar, Clock, PenTool, TrendingUp, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { blogs } from "@/data/blogs";
-import { Bebas_Neue } from "next/font/google";
-
-const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"] });
+import { bebasNeue } from "@/app/fonts";
 
 const formatDate = (value: string) =>
   new Date(value).toLocaleDateString("en-US", {

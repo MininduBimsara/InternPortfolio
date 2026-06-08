@@ -2,12 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Bebas_Neue } from "next/font/google";
-
-const bebasNeue = Bebas_Neue({
-  weight: "400",
-  subsets: ["latin"],
-});
+import { bebasNeue } from "@/app/fonts";
 
 interface HeroSectionProps {
   scrollY: number;
