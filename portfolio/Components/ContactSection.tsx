@@ -1,49 +1,45 @@
 "use client";
 
 import { Mail, Github, Linkedin, Send } from "lucide-react";
+import { Bebas_Neue } from "next/font/google";
+
+const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 
 const ContactSection = () => {
   const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "minindubim@gmail.com",
-      href: "mailto:minindubim@gmail.com",
-    },
-    {
-      icon: Github,
-      label: "GitHub",
-      value: "MininduBimsara",
-      href: "https://github.com/MininduBimsara",
-    },
-    {
-      icon: Linkedin,
-      label: "LinkedIn",
-      value: "minindu-bimsara",
-      href: "www.linkedin.com/in/minindu-abeywardena",
-    },
+    { icon: Mail, label: "Email", value: "minindubim@gmail.com", href: "mailto:minindubim@gmail.com" },
+    { icon: Github, label: "GitHub", value: "MininduBimsara", href: "https://github.com/MininduBimsara" },
+    { icon: Linkedin, label: "LinkedIn", value: "minindu-bimsara", href: "www.linkedin.com/in/minindu-abeywardena" },
   ];
 
   return (
     <section
       id="contact"
-      className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 border-t border-white/10 bg-black"
+      className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 border-t border-black/10 bg-[#f0ede8] relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light mb-10 sm:mb-14 md:mb-16 tracking-tight">
-          GET IN TOUCH
-        </h2>
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="mb-10 sm:mb-14 md:mb-16">
+          <div className="flex items-center gap-4 mb-4">
+            <span className="w-8 h-[1.5px] bg-amber-600" />
+            <span className="text-[10px] sm:text-xs tracking-[0.25em] font-semibold uppercase text-black/50">
+              Let's Collaborate
+            </span>
+          </div>
+          <h2 className={`${bebasNeue.className} text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-black`}>
+            GET IN TOUCH
+          </h2>
+        </div>
 
         <div className="grid lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16">
           {/* Left: Contact Info */}
-          <div className="space-y-6 sm:space-y-10 md:space-y-12">
+          <div className="space-y-8 sm:space-y-10">
             <div>
-              <p className="text-sm sm:text-base md:text-lg text-white/70 leading-relaxed mb-6 sm:mb-8">
-                Have a project in mind or want to collaborate? Feel free to
-                reach out. I&apos;m always open to discussing new opportunities
-                and interesting ideas.
+              <p className="text-sm sm:text-base text-black/60 leading-relaxed mb-6 sm:mb-8 font-light">
+                Have a project in mind or want to collaborate? Feel free to reach out.
+                I&apos;m always open to discussing new opportunities and interesting ideas.
               </p>
-              <div className="w-20 sm:w-24 h-px bg-white/30" />
+              <div className="w-12 h-[1.5px] bg-amber-600" />
             </div>
 
             <div className="space-y-3 sm:space-y-4">
@@ -55,18 +51,14 @@ const ContactSection = () => {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3 sm:gap-4 border border-white/10 bg-white/5 p-3 sm:p-4 md:p-5 hover:border-white/50 hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all touch-manipulation"
+                    className="group flex items-center gap-3 sm:gap-4 border border-black/10 bg-white/60 p-3 sm:p-4 md:p-5 hover:border-black hover:bg-white hover:shadow-[0_4px_16px_rgba(0,0,0,0.07)] transition-all"
                   >
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 border border-white/20 flex items-center justify-center group-hover:border-white group-hover:scale-110 transition-all flex-shrink-0">
-                      <Icon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 border border-black/15 flex items-center justify-center group-hover:border-black group-hover:bg-black group-hover:text-white transition-all flex-shrink-0 text-black">
+                      <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs sm:text-sm text-white/50 tracking-wider uppercase mb-0.5 sm:mb-1">
-                        {item.label}
-                      </p>
-                      <p className="text-xs sm:text-sm md:text-base text-white/80 font-light truncate">
-                        {item.value}
-                      </p>
+                      <p className="text-[10px] sm:text-xs text-black/40 tracking-widest uppercase mb-0.5 sm:mb-1 font-semibold">{item.label}</p>
+                      <p className="text-xs sm:text-sm md:text-base text-black/70 font-light truncate group-hover:text-black">{item.value}</p>
                     </div>
                   </a>
                 );
@@ -74,72 +66,42 @@ const ContactSection = () => {
             </div>
           </div>
 
-          {/* Right: Contact Form */}
-          <div className="border border-white/10 bg-white/5 p-5 sm:p-6 md:p-8">
-            <h3 className="text-2xl sm:text-3xl font-light mb-5 sm:mb-6 tracking-tight">
+          {/* Right: Form */}
+          <div className="border border-black/10 bg-white/70 p-5 sm:p-6 md:p-8">
+            <h3 className="text-xl sm:text-2xl font-light mb-5 sm:mb-6 tracking-tight text-black">
               Send a Message
             </h3>
             <form
               action="https://formsubmit.co/minindubim@gmail.com"
               method="POST"
-              className="space-y-4 sm:space-y-5 md:space-y-6"
+              className="space-y-4 sm:space-y-5"
             >
-              <input
-                type="hidden"
-                name="_subject"
-                value="New Portfolio Contact"
-              />
+              <input type="hidden" name="_subject" value="New Portfolio Contact" />
               <input type="hidden" name="_captcha" value="false" />
-              <input
-                type="hidden"
-                name="_next"
-                value={`${typeof window !== "undefined" ? window.location.origin : ""}/`}
-              />
-              <input
-                type="hidden"
-                name="_autoresponse"
-                value="Thank you for reaching out! I'll get back to you as soon as possible."
-              />
+              <input type="hidden" name="_next" value={`${typeof window !== "undefined" ? window.location.origin : ""}/`} />
+              <input type="hidden" name="_autoresponse" value="Thank you for reaching out! I'll get back to you as soon as possible." />
+
+              {[
+                { id: "name", label: "Name", type: "text", placeholder: "Your name" },
+                { id: "email", label: "Email", type: "email", placeholder: "your.email@example.com" },
+              ].map((field) => (
+                <div key={field.id}>
+                  <label htmlFor={field.id} className="block text-[10px] sm:text-xs tracking-widest text-black/45 uppercase mb-2 font-semibold">
+                    {field.label}
+                  </label>
+                  <input
+                    type={field.type}
+                    id={field.id}
+                    name={field.id}
+                    required
+                    className="w-full bg-white border border-black/15 px-3 sm:px-4 py-2 sm:py-3 text-sm text-black placeholder:text-black/30 focus:border-black focus:outline-none transition-colors"
+                    placeholder={field.placeholder}
+                  />
+                </div>
+              ))}
 
               <div>
-                <label
-                  htmlFor="name"
-                  className="block text-xs sm:text-sm tracking-wider text-white/50 uppercase mb-2"
-                >
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  className="w-full bg-black border border-white/20 px-3 sm:px-4 py-2 sm:py-3 text-sm text-white focus:border-white focus:outline-none transition-colors"
-                  placeholder="Your name"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-xs sm:text-sm tracking-wider text-white/50 uppercase mb-2"
-                >
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  className="w-full bg-black border border-white/20 px-3 sm:px-4 py-2 sm:py-3 text-sm text-white focus:border-white focus:outline-none transition-colors"
-                  placeholder="your.email@example.com"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-xs sm:text-sm tracking-wider text-white/50 uppercase mb-2"
-                >
+                <label htmlFor="message" className="block text-[10px] sm:text-xs tracking-widest text-black/45 uppercase mb-2 font-semibold">
                   Message
                 </label>
                 <textarea
@@ -147,17 +109,17 @@ const ContactSection = () => {
                   name="message"
                   required
                   rows={4}
-                  className="w-full bg-black border border-white/20 px-3 sm:px-4 py-2 sm:py-3 text-sm text-white focus:border-white focus:outline-none transition-colors resize-none"
+                  className="w-full bg-white border border-black/15 px-3 sm:px-4 py-2 sm:py-3 text-sm text-black placeholder:text-black/30 focus:border-black focus:outline-none transition-colors resize-none"
                   placeholder="Your message..."
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full h-11 sm:h-12 md:h-14 border border-white/30 flex items-center justify-center gap-2 hover:border-white hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all text-xs sm:text-sm md:text-base tracking-wider group touch-manipulation active:scale-100"
+                className="w-full h-11 sm:h-12 border border-black bg-black text-white flex items-center justify-center gap-2 hover:bg-transparent hover:text-black transition-all duration-300 text-xs sm:text-sm tracking-widest uppercase group"
               >
-                <span>SEND MESSAGE</span>
-                <Send className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1" />
+                <span>Send Message</span>
+                <Send className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
             </form>
           </div>

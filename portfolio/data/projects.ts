@@ -6,7 +6,7 @@ export const projectData: Project[] = [
     id: 1,
     title: "EventLanka",
     category: "Full Stack MERN Platform",
-    year: "2025",
+    year: "2026",
     image: "/EventLanka.png",
     description:
       "A responsive event creation and ticket booking platform for Sri Lanka. Features include a user portal, organizer dashboard, admin panel, QR e-ticketing, and secure payments.",
@@ -28,7 +28,7 @@ export const projectData: Project[] = [
     id: 2,
     title: "Haritha Ceylon",
     category: "Microservices Architecture",
-    year: "2025",
+    year: "2026",
     image: "/HarithaCeylon.png",
     description:
       "An eco-conscious MERN platform built using microservices with secure JWT authentication and Redux state management. The application is fully containerized using Docker and deployed with RabbitMQ.",
@@ -49,7 +49,7 @@ export const projectData: Project[] = [
     id: 3,
     title: "FuelWiseLK",
     category: "Java Full Stack Application",
-    year: "2025",
+    year: "2026",
     image: "/Home_Page.png",
     description:
       "A fuel quota system for vehicle owners and station operators in Sri Lanka, built with RESTful APIs, JWT authentication, and Twilio/Mailgun integration for notifications.",
@@ -79,7 +79,7 @@ export const projectData: Project[] = [
     id: 5,
     title: "MRV System",
     category: "Environmental Data Management",
-    year: "2025",
+    year: "2026",
     image: "/mrv.png", // Ensure you add this image to your public folder
     description:
       "A government-grade Measurement, Reporting, and Verification system for tracking national GHG emissions. Features multi-sector data collection (Energy, Waste, Agriculture), IPCC-compliant calculations, and multi-language support (English, Sinhala, Tamil).",

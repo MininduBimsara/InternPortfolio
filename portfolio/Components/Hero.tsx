@@ -1,187 +1,170 @@
-import { Github, Download } from "lucide-react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import { Bebas_Neue } from "next/font/google";
+
+const bebasNeue = Bebas_Neue({
+  weight: "400",
+  subsets: ["latin"],
+});
 
 interface HeroSectionProps {
   scrollY: number;
 }
 
 const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
-    <>
-      {/* Animated Geometric Background */}
+    <section
+      id="hero"
+      className="relative min-h-screen flex items-center bg-[#f8f7f4] text-black overflow-hidden"
+    >
+      {/* Subtle grain texture overlay */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.04]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+          backgroundRepeat: "repeat",
+          backgroundSize: "128px 128px",
+        }}
+      />
 
-      <div className="fixed inset-0 overflow-hidden pointer-events-none opacity-10 bg-black">
-        <svg className="absolute inset-0 w-full h-full ">
-          <defs>
-            <pattern
-              id="grid"
-              width="50"
-              height="50"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M 50 0 L 0 0 0 50"
-                fill="none"
-                stroke="white"
-                strokeWidth="0.5"
-                opacity="0.3"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
 
+      {/* Content wrapper */}
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-10 md:px-14 xl:px-20 pt-24 pb-12 grid grid-cols-1 md:grid-cols-12 gap-0 min-h-screen items-center">
+
+        {/* ── LEFT COLUMN ── */}
+        <div className="md:col-span-6 lg:col-span-7 flex flex-col justify-center gap-0 pr-0 md:pr-8 lg:pr-14">
+
+          {/* Eyebrow label */}
+          <div
+            className={`flex items-center gap-3 mb-6 sm:mb-8 transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+            style={{ transitionDelay: "100ms" }}
+          >
+            <span className="w-8 h-[1.5px] bg-amber-600" />
+            <span className="text-[10px] sm:text-xs tracking-[0.25em] font-semibold uppercase text-black/50">
+              Portfolio — 2026
+            </span>
+          </div>
+
+          {/* Top rule */}
+          <div
+            className={`w-full h-[1.5px] bg-black transition-all duration-700 ${mounted ? "opacity-90 scale-x-100" : "opacity-0 scale-x-0"}`}
+            style={{ transformOrigin: "left", transitionDelay: "200ms" }}
+          />
+
+          {/* Name */}
+          <h1
+            className={`${bebasNeue.className} text-[4.5rem] sm:text-[6rem] md:text-[6rem] lg:text-[7.5rem] xl:text-[9rem] leading-[0.84] tracking-tighter text-black uppercase my-2 sm:my-3 select-none transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+            style={{ transitionDelay: "300ms" }}
+          >
+            MININDU
+            <br />
+            BIMSARA
+          </h1>
+
+          {/* Bottom rule */}
+          <div
+            className={`w-full h-[1.5px] bg-black transition-all duration-700 ${mounted ? "opacity-90 scale-x-100" : "opacity-0 scale-x-0"}`}
+            style={{ transformOrigin: "left", transitionDelay: "400ms" }}
+          />
+
+          {/* Role + badges row */}
+          <div
+            className={`flex flex-wrap items-center gap-3 mt-5 sm:mt-6 transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+            style={{ transitionDelay: "500ms" }}
+          >
+            <p className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-light text-black/80 tracking-wide">
+              Software Engineer
+            </p>
+            <span className="inline-flex items-center gap-1.5 border border-black/20 px-3 py-1 text-[10px] sm:text-xs tracking-widest uppercase font-semibold text-black/50 rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+              Available
+            </span>
+          </div>
+
+          {/* Short tagline */}
+          <p
+            className={`mt-4 sm:mt-5 text-sm sm:text-base text-black/50 leading-relaxed max-w-md font-light transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+            style={{ transitionDelay: "600ms" }}
+          >
+            Crafting pixel-perfect interfaces & scalable back-end systems.
+            <br className="hidden sm:block" />
+            BSc Software Engineering · University of Kelaniya
+          </p>
+
+          {/* Stats row */}
+          <div
+            className={`flex items-center gap-8 mt-8 sm:mt-10 transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+            style={{ transitionDelay: "700ms" }}
+          >
+            {[
+              { value: "3.88", label: "GPA" },
+              { value: "2×", label: "Dean's List" },
+              { value: "5+", label: "Projects" },
+            ].map(({ value, label }) => (
+              <div key={label} className="flex flex-col">
+                <span className={`${bebasNeue.className} text-3xl sm:text-4xl text-black leading-none`}>{value}</span>
+                <span className="text-[10px] sm:text-xs tracking-widest uppercase text-black/40 font-semibold mt-1">{label}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Scroll indicator */}
+          <div
+            className={`flex items-center gap-3 mt-12 sm:mt-16 transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+            style={{ transitionDelay: "800ms" }}
+          >
+            <span className="w-[2px] h-7 bg-amber-600" />
+            <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase font-semibold text-black/45">
+              Scroll to explore
+            </span>
+          </div>
+        </div>
+
+        {/* ── RIGHT COLUMN ── */}
         <div
-          className="absolute top-1/4 left-1/4 w-96 h-96"
-          style={{ transform: `rotate(${scrollY * 0.1}deg)` }}
+          className={`md:col-span-6 lg:col-span-5 relative flex items-end justify-center h-[55vh] sm:h-[65vh] md:h-screen md:-my-24 md:-mr-14 lg:-mr-20 xl:-mr-24 transition-all duration-1000 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+          style={{ transitionDelay: "300ms" }}
         >
-          <svg viewBox="0 0 200 200" className="w-full h-full">
-            <polygon
-              points="100,20 180,180 20,180"
-              fill="none"
-              stroke="white"
-              strokeWidth="1"
-              opacity="0.3"
+          {/* Ambient glow behind image */}
+          <div className="absolute inset-0 pointer-events-none z-0">
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-[60%] bg-gradient-radial from-black/10 via-black/5 to-transparent blur-3xl" />
+          </div>
+
+          {/* Image container */}
+          <div className="relative w-full h-full overflow-hidden z-10">
+            <Image
+              src="/newblack.png"
+              alt="Minindu Bimsara"
+              fill
+              priority
+              quality={90}
+              className="object-cover object-top filter grayscale scale-[1.32] origin-top"
+              style={{
+                maskImage: "linear-gradient(to bottom, black 70%, transparent 100%)",
+                WebkitMaskImage: "linear-gradient(to bottom, black 70%, transparent 100%)",
+              }}
+              sizes="(max-width: 768px) 100vw, 45vw"
             />
-          </svg>
+          </div>
+
+          {/* Floating year tag */}
+          <div className="absolute top-[18%] right-4 md:right-0 z-20 flex flex-col items-end gap-1 select-none">
+            <span className={`${bebasNeue.className} text-5xl sm:text-6xl leading-none text-black/10`}>2026</span>
+          </div>
         </div>
       </div>
 
-      {/* Mobile Hero Section */}
-      <section
-        id="hero"
-        className="relative min-h-screen flex items-center justify-center px-4 pt-20 pb-10 bg-black md:hidden"
-      >
-        <div className="max-w-lg w-full relative z-10">
-          <div className="flex flex-col items-center text-center space-y-6 animate-fade-in">
-            {/* Mobile Image First */}
-            <div className="relative w-full max-w-[280px] mb-4">
-              <Image
-                src="/newblack.png"
-                alt="Portfolio"
-                width={280}
-                height={373}
-                className="w-full rounded-sm aspect-[3/4] object-cover"
-                priority
-                quality={90}
-              />
-            </div>
-
-            {/* Mobile Content */}
-            <div className="space-y-4">
-              <div className="w-12 h-px bg-white mx-auto" />
-              <h1 className="text-4xl font-light tracking-tighter leading-tight">
-                DESIGN
-                <br />
-                <span className="font-bold">DEVELOP</span>
-                <br />
-                DELIVER
-              </h1>
-              <div className="w-12 h-px bg-white mx-auto" />
-            </div>
-
-            <p className="text-sm text-white/70 leading-relaxed max-w-sm">
-              Transforming ideas into production-ready applications
-            </p>
-
-            {/* Mobile Buttons */}
-            <div className="flex flex-col w-full gap-3 pt-4 max-w-sm">
-              <a
-                href="#contact"
-                className="w-full h-11 border border-white/30 flex items-center justify-center hover:bg-white hover:text-black transition-all text-sm tracking-wider"
-              >
-                GET IN TOUCH
-              </a>
-              <div className="flex gap-3">
-                <a
-                  href="https://github.com/MininduBimsara"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 h-11 border border-white/30 flex items-center justify-center gap-2 hover:bg-white hover:text-black transition-all text-sm"
-                >
-                  <Github className="w-4 h-4" />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href="https://drive.google.com/uc?export=download&id=1hSAtCexT93fsyc9tWZLb55lGh_dYK9IR"
-                  download
-                  className="flex-1 h-11 border border-white/30 flex items-center justify-center gap-2 hover:bg-white hover:text-black transition-all text-sm"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>CV</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Desktop/Tablet Hero Section */}
-      <section
-        id="hero-desktop"
-        className="relative min-h-screen items-center justify-center px-4 sm:px-6 pt-20 sm:pt-16 md:pt-10 lg:pt-5 bg-black hidden md:flex"
-      >
-        <div className="max-w-7xl w-full relative z-10">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-10 lg:gap-16 items-center">
-            <div className="space-y-6 sm:space-y-8 animate-fade-in">
-              <div className="space-y-3 sm:space-y-4">
-                <div className="w-12 h-px bg-white" />
-                <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-light tracking-tighter leading-tight">
-                  DESIGN
-                  <br />
-                  <span className="font-bold">DEVELOP</span>
-                  <br />
-                  DELIVER
-                </h1>
-                <div className="w-12 h-px bg-white" />
-              </div>
-              <p className="text-sm md:text-base lg:text-lg text-white/70 max-w-md leading-relaxed">
-                Transforming ideas into production-ready applications
-              </p>
-              <div className="flex flex-wrap items-center gap-3 md:gap-4 pt-4">
-                <a
-                  href="https://github.com/MininduBimsara"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-11 h-11 md:w-12 md:h-12 border border-white/30 flex items-center justify-center hover:bg-white hover:text-black transition-all"
-                >
-                  <Github className="w-5 h-5" />
-                </a>
-                <a
-                  href="#contact"
-                  className="px-4 md:px-6 h-11 md:h-12 border border-white/30 flex items-center justify-center hover:bg-white hover:text-black transition-all text-sm md:text-base tracking-wider whitespace-nowrap"
-                >
-                  GET IN TOUCH
-                </a>
-                <a
-                  href="https://drive.google.com/uc?export=download&id=1hSAtCexT93fsyc9tWZLb55lGh_dYK9IR"
-                  download
-                  className="px-4 md:px-6 h-11 md:h-12 border border-white/30 flex items-center justify-center gap-2 hover:bg-white hover:text-black transition-all text-sm md:text-base tracking-wider whitespace-nowrap"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>CV</span>
-                </a>
-              </div>
-            </div>
-            <div
-              className="relative animate-fade-in"
-              style={{ animationDelay: "200ms" }}
-            >
-              <Image
-                src="/newblack.png"
-                alt="Portfolio"
-                width={800}
-                height={800}
-                className="w-full rounded-sm max-w-sm md:max-w-md lg:max-w-full aspect-[3/4] object-cover mx-auto"
-                priority
-                quality={90}
-                sizes="(max-width: 1024px) 50vw, 50vw"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+      {/* Bottom border line */}
+      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-black/10 z-10" />
+    </section>
   );
 };
 

@@ -107,7 +107,7 @@ export default function RootLayout({
     "@type": "Person",
     name: "Minindu Abeywardena",
     url: "https://www.mininduabeywardena.xyz",
-    image: "https://www.mininduabeywardena.xyz/newblack.png",
+    image: "https://www.mininduabeywardena.xyz/newblack1.jpeg",
     jobTitle: "Intern Software Engineer",
     description:
       "Intern Software Engineer specializing in full-stack development and modern web technologies",
@@ -129,7 +129,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" href="/favicon.ico" sizes="any" />

@@ -2,191 +2,127 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
+import { Bebas_Neue } from "next/font/google";
+
+const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 
 interface ScrollingHeroImageProps {
   src: string;
   alt: string;
 }
 
-const ScrollingHeroImage: React.FC<ScrollingHeroImageProps> = ({
-  src,
-  alt,
-}) => {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [smoothProgress, setSmoothProgress] = useState(0);
-  const [dimensions, setDimensions] = useState({
-    windowWidth: 0,
-    windowHeight: 0,
-    initialSize: 0,
-  });
+const ScrollingHeroImage: React.FC<ScrollingHeroImageProps> = ({ src, alt }) => {
+  const [visible, setVisible] = useState(false);
+  const [fadeOut, setFadeOut] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
-  const animationRef = useRef<number | null>(null);
-  const targetProgressRef = useRef(0);
+  const [progressIn, setProgressIn] = useState(0);   // 0→1 slide-in
+  const [progressOut, setProgressOut] = useState(0); // 0→1 fade-out
+  const smoothInRef = useRef(0);
+  const smoothOutRef = useRef(0);
+  const targetInRef = useRef(0);
+  const targetOutRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
 
-  const calculateDimensions = useCallback(() => {
-    if (typeof window === "undefined") return;
-
-    const windowWidth = window.innerWidth;
-    const windowHeight = window.innerHeight;
-    const initialSize = Math.min(500, windowWidth * 0.4);
-
-    setDimensions({ windowWidth, windowHeight, initialSize });
-  }, []);
-
-  // Smooth interpolation animation loop
+  // Smooth lerp loop for both progress values
   useEffect(() => {
     const animate = () => {
-      setSmoothProgress((prev) => {
-        const target = targetProgressRef.current;
-        const diff = target - prev;
-        // Smooth lerp with easing - smaller value = smoother but slower
-        const smoothingFactor = 0.12;
+      const lerpFactor = 0.08;
 
-        if (Math.abs(diff) < 0.001) {
-          return target;
-        }
-        return prev + diff * smoothingFactor;
-      });
-      animationRef.current = requestAnimationFrame(animate);
+      smoothInRef.current += (targetInRef.current - smoothInRef.current) * lerpFactor;
+      smoothOutRef.current += (targetOutRef.current - smoothOutRef.current) * lerpFactor;
+
+      setProgressIn(Math.max(0, Math.min(1, smoothInRef.current)));
+      setProgressOut(Math.max(0, Math.min(1, smoothOutRef.current)));
+
+      rafRef.current = requestAnimationFrame(animate);
     };
+    rafRef.current = requestAnimationFrame(animate);
+    return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); };
+  }, []);
 
-    animationRef.current = requestAnimationFrame(animate);
+  const handleScroll = useCallback(() => {
+    const scrollY = window.scrollY;
+    const vh = window.innerHeight;
 
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-    };
+    // Slide in: starts at 30% hero, fully in at 70% hero
+    const inStart = vh * 0.30;
+    const inEnd   = vh * 0.70;
+    const inProgress = Math.max(0, Math.min(1, (scrollY - inStart) / (inEnd - inStart)));
+    targetInRef.current = inProgress;
+
+    // Fade out: starts at 180% hero height, gone at 240%
+    const outStart = vh * 1.8;
+    const outEnd   = vh * 2.4;
+    const outProgress = Math.max(0, Math.min(1, (scrollY - outStart) / (outEnd - outStart)));
+    targetOutRef.current = outProgress;
+
+    setVisible(scrollY > inStart * 0.5);
   }, []);
 
   useEffect(() => {
     setIsMounted(true);
-    calculateDimensions();
-
-    const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const heroHeight = window.innerHeight;
-
-      // Start animating after scrolling 10% of hero section
-      // Complete animation when reaching 60% of hero section
-      const startScroll = heroHeight * 0.1;
-      const endScroll = heroHeight * 0.6;
-
-      let progress: number;
-      if (scrollY < startScroll) {
-        progress = 0;
-      } else if (scrollY >= endScroll) {
-        progress = 1;
-      } else {
-        progress = (scrollY - startScroll) / (endScroll - startScroll);
-      }
-
-      targetProgressRef.current = progress;
-      setScrollProgress(progress);
-    };
-
-    const handleResize = () => {
-      calculateDimensions();
-    };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleResize);
     handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [handleScroll]);
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, [calculateDimensions]);
+  if (!isMounted || !visible) return null;
 
-  // Don't render until mounted
-  if (!isMounted || dimensions.windowWidth === 0) {
-    return null;
-  }
+  // Easing for slide-in
+  const easeOutCubic = (x: number) => 1 - Math.pow(1 - x, 3);
+  const easedIn = easeOutCubic(progressIn);
 
-  // Don't render at all when at the top
-  if (scrollProgress === 0 && smoothProgress < 0.01) {
-    return null;
-  }
+  // Strip slides in from the right: translateX goes from 100% → 0
+  const translateX = (1 - easedIn) * 100; // percent
+  const stripOpacity = easedIn * (1 - progressOut);
 
-  const { windowWidth, windowHeight, initialSize } = dimensions;
-
-  // Use smooth progress for all calculations
-  const progress = smoothProgress;
-
-  // Animation values
-  const finalSize = 44;
-
-  // Position calculations - initial overlay on hero image
-  const initialTop = windowHeight * 0.28;
-  const initialRight = windowWidth * 0.06;
-
-  // Final position in header
-  const finalTop = 18;
-  const finalLeft = 130;
-
-  // Custom easing function - ease out quart for extra smoothness
-  const easeOutQuart = (x: number): number => 1 - Math.pow(1 - x, 4);
-  const easedProgress = easeOutQuart(progress);
-
-  // Calculate current values
-  const currentSize = initialSize - (initialSize - finalSize) * easedProgress;
-  const currentTop = initialTop - (initialTop - finalTop) * easedProgress;
-
-  // Calculate X position using transform for smoother animation
-  const initialX = 0;
-  const finalX = -(
-    windowWidth -
-    initialRight -
-    finalLeft -
-    initialSize +
-    (initialSize - finalSize) * easedProgress
-  );
-  const currentX = initialX + (finalX - initialX) * easedProgress;
-
-  // Border radius transition
-  const borderRadius = 4 + (50 - 4) * easedProgress;
-
-  // Opacity for smooth fade in
-  const opacity = Math.min(1, progress * 5);
-
-  // Shadow with smooth transition
-  const shadowOpacity = 0.05 + 0.25 * easedProgress;
-  const shadowBlur = 10 + 20 * easedProgress;
+  // Clip reveals from bottom upward as it slides in
+  const clipPercent = easedIn * 100;
 
   return (
     <div
-      className="fixed z-[100] overflow-hidden hidden lg:block"
+      className="fixed top-0 right-0 h-screen z-[90] hidden lg:flex flex-col pointer-events-none"
       style={{
-        width: `${currentSize}px`,
-        height: `${currentSize}px`,
-        top: `${currentTop}px`,
-        right: `${initialRight}px`,
-        transform: `translateX(${currentX}px)`,
-        borderRadius: `${borderRadius}%`,
-        boxShadow: `0 ${
-          4 + 8 * easedProgress
-        }px ${shadowBlur}px rgba(255, 255, 255, ${shadowOpacity})`,
-        border:
-          progress > 0.3
-            ? `${1 + easedProgress}px solid rgba(255, 255, 255, ${
-                0.1 + 0.15 * easedProgress
-              })`
-            : "none",
-        opacity,
-        willChange: "transform, width, height, top, border-radius",
-        backfaceVisibility: "hidden",
-        pointerEvents: "none",
+        transform: `translateX(${translateX}%)`,
+        opacity: stripOpacity,
+        willChange: "transform, opacity",
+        transition: "none",
       }}
     >
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        className="object-cover"
-        priority
-        sizes="(max-width: 768px) 40vw, 500px"
-      />
+      {/* Amber accent line */}
+      <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-amber-600 z-10" />
+
+      {/* Portrait strip — 88px wide */}
+      <div
+        className="relative w-[88px] h-full overflow-hidden bg-[#f8f7f4]"
+        style={{
+          clipPath: `inset(${100 - clipPercent}% 0 0 0)`,
+        }}
+      >
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          className="object-cover object-top filter grayscale"
+          priority
+          sizes="88px"
+        />
+        {/* Gradient overlay — top fade */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#f8f7f4] via-transparent to-[#f8f7f4]/60 pointer-events-none" />
+
+        {/* Rotated name label at bottom */}
+        <div
+          className={`${bebasNeue.className} absolute bottom-10 left-0 right-0 flex items-center justify-center`}
+          style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
+        >
+          <span className="text-xs tracking-[0.3em] text-black/30 uppercase font-normal select-none">
+            Minindu Bimsara
+          </span>
+        </div>
+
+        {/* Small amber dot at top */}
+        <div className="absolute top-6 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-amber-600 z-10" />
+      </div>
     </div>
   );
 };

@@ -46,7 +46,7 @@ const TechIcon = ({ name, className = "" }: TechIconProps) => {
         width={48}
         height={48}
         className={className}
-        style={{ filter: "invert(70%) brightness(200%)" }}
+        style={{ filter: "brightness(0)" }}
       />
     );
   }
@@ -58,7 +58,7 @@ const TechIcon = ({ name, className = "" }: TechIconProps) => {
         alt="AWS"
         width={48}
         height={48}
-        style={{ filter: "invert(70%) brightness(200%)" }}
+        style={{ filter: "brightness(0)" }}
         className={className}
       />
     );
@@ -68,7 +68,7 @@ const TechIcon = ({ name, className = "" }: TechIconProps) => {
     return (
       <Image
         src="/icons/azure.svg"
-        style={{ filter: "invert(70%) brightness(200%)" }}
+        style={{ filter: "brightness(0)" }}
         alt="Azure"
         width={48}
         height={48}
@@ -81,7 +81,7 @@ const TechIcon = ({ name, className = "" }: TechIconProps) => {
     return (
       <Image
         src="/icons/css.svg"
-        style={{ filter: "invert(70%) brightness(200%)" }}
+        style={{ filter: "brightness(0)" }}
         alt="CSS3"
         width={48}
         height={48}
@@ -103,7 +103,7 @@ const TechIcon = ({ name, className = "" }: TechIconProps) => {
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      fill="white"
+      fill="currentColor"
     >
       <title>{icon.title}</title>
       <path d={icon.path} />
