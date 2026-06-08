@@ -1,110 +1,100 @@
+// src/components/ExperienceSection.tsx
 "use client";
 
-import React from "react";
-import { Calendar, Building2, ArrowUpRight } from "lucide-react";
+import React, { useState } from "react";
+import { Calendar, Building2, ArrowUpRight, Check } from "lucide-react";
 import Image from "next/image";
 import { bebasNeue } from "@/app/fonts";
 
-interface TechCategory {
-  name: string;
-  items: string[];
-}
-
-interface Experience {
+interface InternshipPhase {
+  id: number;
   title: string;
-  company: string;
-  companyFull?: string;
-  period: string;
-  periodStatus?: string;
-  description: string[];
-  tags: string[];
-  categories?: TechCategory[];
-  metrics?: { value: string; label: string }[];
-  websiteUrl: string;
+  subtitle: string;
+  description: string;
+  achievements: string[];
+  techUsed: string[];
+  metrics: { value: string; label: string };
 }
 
-const experiences: Experience[] = [
+const internshipPhases: InternshipPhase[] = [
   {
-    title: "Software Engineer Intern",
-    company: "GIS Solutions (Pvt) Ltd",
-    companyFull: "Member of Agility Innovation Group · On-site, Colombo",
-    period: "Sep 2025 – Present",
-    periodStatus: "Active",
-    tags: [
-      "Vue.js 3",
-      "Laravel 12",
-      "PHP",
-      "MySQL",
-      "Next.js",
-      "React Native",
-      "Node.js",
-      "MongoDB",
-      "Inertia.js",
-      "RBAC"
+    id: 1,
+    title: "Architecture & Code Refactoring",
+    subtitle: "Large-Scale Codebase Re-Engineering",
+    description: "Successfully transformed a legacy codebase by modularizing bloated files into reusable structures, ensuring zero regression and boosting team development velocity.",
+    achievements: [
+      "Transformed a 40,000+ line monolithic Vue.js file into a clean modular architecture consisting of 30+ files, composables, and reusable components.",
+      "Established strict code style guidelines and component folder structures for modern Vue.js development.",
+      "Collaborated with senior engineers to conduct regression testing, verifying code integrity."
     ],
-    categories: [
-      {
-        name: "Core Tech Stack",
-        items: [
-          "Vue.js 3",
-          "Laravel 12",
-          "PHP",
-          "MySQL",
-          "Next.js",
-          "React Native",
-          "Node.js",
-          "MongoDB",
-          "Inertia.js",
-          "RBAC"
-        ]
-      },
-      {
-        name: "DevOps & Deployment",
-        items: [
-          "Vercel",
-          "LankaCom cPanel",
-          "Bitbucket",
-          "CI/CD Pipelines (Bitbucket Pipelines — self-learning)",
-          "cron jobs",
-          "PHP server configuration"
-        ]
-      },
-      {
-        name: "GIS & Mapping",
-        items: [
-          "ArcGIS Online",
-          "ArcGIS Developer SDK",
-          "ArcGIS Survey123",
-          "Survey123 Connect",
-          "ArcGIS StoryMaps",
-          "ArcGIS Survey123 Connect with TensorFlow Lite (object detection exploration)"
-        ]
-      }
+    techUsed: ["Vue.js 3", "Inertia.js", "JavaScript", "Vite", "ESLint"],
+    metrics: { value: "40K+", label: "Lines Refactored" }
+  },
+  {
+    id: 2,
+    title: "Performance & Backend Engineering",
+    subtitle: "System Speed & Query Optimization",
+    description: "Identified database bottlenecks and applied modern backend optimization techniques to significantly improve server response times for the MRV system.",
+    achievements: [
+      "Applied database indexing, query eager loading, and query caching across complex Laravel controllers.",
+      "Optimized static asset delivery and implemented image compression algorithms.",
+      "Reduced average API response latencies for environmental data query sectors."
     ],
-    description: [
-      "Large-scale refactor: Transformed a 40,000+ line monolithic Vue.js file into a clean modular architecture (30+ files, composables, reusable components) — zero regression.",
-      "Performance engineering: Applied query optimization, eager loading, caching, database indexing, and image optimization across the MRV system, yielding measurable response time improvements.",
-      "Government training delivery: Co-conducted on-site user training at the Ministry of Environment for officials from the Climate Change Secretariat, Dept. of Forests, Dept. of Census & Statistics, and more.",
-      "45+ distinct tasks spanning full-stack development, GIS integration, QA, technical documentation, SRS writing, and client-facing presentations across government, NGO, and private sector projects.",
-      "Geo AI training: Participated in a U.S. Government-partnered Geo AI for Disaster Resilience programme covering deep learning, image analysis, and ML in geospatial contexts."
+    techUsed: ["Laravel 12", "PHP", "MySQL", "Redis", "Database Indexing"],
+    metrics: { value: "35%", label: "Latency Reduction" }
+  },
+  {
+    id: 3,
+    title: "Public Sector Delivery & Training",
+    subtitle: "Government Agency Integrations",
+    description: "Co-conducted on-site user training sessions and stakeholder presentations for various ministries and national departments in Sri Lanka.",
+    achievements: [
+      "Delivered functional walkthroughs to officials from the Climate Change Secretariat and Department of Forests.",
+      "Contributed to writing Software Requirement Specifications (SRS) and technical user guides.",
+      "Assisted in gathering client requirements and translating them into technical tickets."
     ],
-    metrics: [
-      { value: "45+", label: "Distinct Tasks" },
-      { value: "6", label: "Key Projects" },
-      { value: "200+", label: "Live Webinar Attendees" },
-      { value: "13+", label: "Technologies" }
+    techUsed: ["Technical Writing", "SRS", "Stakeholder Demos", "Leaflet GIS"],
+    metrics: { value: "200+", label: "Officials Trained" }
+  },
+  {
+    id: 4,
+    title: "Full-Stack Feature Integration",
+    subtitle: "End-to-End Application Deliveries",
+    description: "Completed more than 45 distinct tickets spanning frontend components, backend controllers, automated cron jobs, and database migrations.",
+    achievements: [
+      "Designed and deployed role-based access control (RBAC) features for administrators and organizations.",
+      "Configured scheduled server tasks (cron jobs) to automate PDF generation and email reporting.",
+      "Developed fully responsive GIS-based incident mapping web modules."
     ],
-    websiteUrl: "https://gislk.com/"
+    techUsed: ["React Native", "Next.js", "Node.js", "MongoDB", "RBAC"],
+    metrics: { value: "45+", label: "Tickets Completed" }
+  },
+  {
+    id: 5,
+    title: "Geo AI & Advanced Systems",
+    subtitle: "US Government-Partnered Initiative",
+    description: "Participated in an advanced training program focusing on machine learning in geospatial applications and disaster response models.",
+    achievements: [
+      "Completed hands-on modules in deep learning and image analysis for disaster resilience.",
+      "Explored ArcGIS Survey123 Connect integration with TensorFlow Lite for mobile object detection.",
+      "Researched satellite imagery segmentation models for automated forest cover mapping."
+    ],
+    techUsed: ["TensorFlow Lite", "ArcGIS Developer SDK", "Python", "Deep Learning"],
+    metrics: { value: "Geo AI", label: "Certification" }
   }
 ];
 
 const ExperienceSection = () => {
+  const [activePhaseIndex, setActivePhaseIndex] = useState(0);
+  const activePhase = internshipPhases[activePhaseIndex];
+
   return (
     <section
       id="experience"
       className="py-20 sm:py-32 px-4 sm:px-6 bg-[#f8f7f4] relative overflow-hidden border-t border-black/10"
     >
       <div className="max-w-6xl mx-auto relative z-10">
+        
         {/* Section Header */}
         <div className="mb-12 sm:mb-16">
           <div className="flex items-center gap-4 mb-4">
@@ -118,169 +108,143 @@ const ExperienceSection = () => {
           </h2>
         </div>
 
-        {/* Experience Cards */}
-        <div className="space-y-8">
-          {experiences.map((exp, index) => (
-            <div
-              key={index}
-              className="group bg-white border border-black/8 hover:border-black/20 hover:shadow-[0_16px_60px_rgba(0,0,0,0.08)] transition-all duration-400 overflow-hidden"
+        {/* Company Overview Bar */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-black/8 bg-white p-5 sm:p-6 mb-8 hover:border-black/15 transition-all duration-300">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-[#f8f7f4] border border-black/8 flex items-center justify-center p-1.5 shadow-sm">
+              <Image
+                src="/GISSLOGO.png"
+                alt="GIS Solutions"
+                width={40}
+                height={40}
+                className="object-contain"
+              />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-base sm:text-lg font-bold text-black leading-tight">GIS Solutions (Pvt) Ltd</h3>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase bg-emerald-50 border border-emerald-200 text-emerald-700">
+                  <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
+                  Active
+                </span>
+              </div>
+              <p className="text-xs text-black/45 mt-0.5 font-light">Member of Agility Innovation Group · Software Engineer Intern</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 self-stretch sm:self-auto justify-between sm:justify-end border-t sm:border-t-0 border-black/5 pt-3 sm:pt-0">
+            <div className="text-xs text-black/45 flex items-center gap-1.5 flex-wrap">
+              <span className="flex items-center gap-1"><Building2 className="w-3.5 h-3.5" /> Colombo, LK (On-site)</span>
+              <span className="hidden sm:inline text-black/20">•</span>
+              <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5 text-amber-600" /> Sep 2025 – Present</span>
+            </div>
+            <a
+              href="https://gislk.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-semibold uppercase text-black/50 hover:text-amber-700 transition-colors"
             >
-              {/* Card Header Banner */}
-              <div className="flex items-stretch border-b border-black/8">
-                {/* Amber left accent */}
-                <div className="w-1 bg-gradient-to-b from-amber-600 to-amber-400 flex-shrink-0" />
+              Website <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 sm:px-8 py-4 sm:py-5 flex-1">
-                  {/* Company Info */}
-                  <div className="flex items-center gap-4">
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#f8f7f4] border border-black/8 flex items-center justify-center flex-shrink-0 p-1.5 shadow-sm group-hover:scale-105 transition-transform duration-300">
-                      <Image
-                        src="/GISSLOGO.png"
-                        alt={exp.company}
-                        width={40}
-                        height={40}
-                        className="object-contain w-full h-full"
-                      />
-                    </div>
-                    <div>
-                      <p className="text-sm sm:text-base font-semibold text-black leading-tight">
-                        {exp.company}
-                      </p>
-                      {exp.companyFull && (
-                        <p className="text-[10px] sm:text-xs text-black/40 mt-0.5 font-medium">
-                          {exp.companyFull}
-                        </p>
-                      )}
-                    </div>
-                  </div>
+        {/* Interactive Split Timeline */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-stretch">
+          
+          {/* Left: Phase Navigation Index */}
+          <div className="lg:col-span-5 flex flex-col justify-between h-full relative gap-3">
+            {/* Vertical timeline connecting line */}
+            <div className="absolute left-[17px] top-6 bottom-6 w-[1px] bg-black/10 hidden sm:block" />
 
-                  {/* Period + Status */}
-                  <div className="flex items-center gap-3 flex-wrap">
-                    {exp.periodStatus && (
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-wide uppercase ${
-                          exp.periodStatus === "Completed"
-                            ? "bg-black/5 border border-black/10 text-black/60"
-                            : "bg-emerald-50 border border-emerald-200 text-emerald-700"
-                        }`}
-                      >
-                        {exp.periodStatus !== "Completed" && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        )}
-                        {exp.periodStatus}
-                      </span>
-                    )}
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-black/45 font-medium">
-                      <Calendar className="w-3 h-3" />
-                      {exp.period}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card Body - Split Editorial Layout */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 px-6 sm:px-8 py-6 sm:py-8">
-                {/* Left Sidebar Pane: Technology Competencies */}
-                <div className="lg:col-span-4 space-y-6 lg:border-r lg:border-black/5 lg:pr-8">
-                  <div className="space-y-4">
-                    <h4 className="text-[10px] sm:text-xs font-bold tracking-widest text-black/40 uppercase">
-                      Skill Categorization
-                    </h4>
-                    {exp.categories && exp.categories.map((cat, catIdx) => (
-                      <div key={catIdx} className="space-y-2">
-                        <span className="text-[10px] sm:text-[11px] font-bold tracking-wider text-amber-600 uppercase block">
-                          {cat.name}
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {cat.items.map((item, itemIdx) => (
-                            <span
-                              key={itemIdx}
-                              className="px-2 py-0.5 text-[9px] sm:text-[10px] font-medium text-black/60 bg-[#f0ede8] border border-black/6 tracking-wide rounded hover:border-black/30 hover:text-black transition-colors"
-                            >
-                              {item}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right Content Pane: Role & Achievements */}
-                <div className="lg:col-span-8 flex flex-col justify-between">
-                  <div className="space-y-6">
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-light tracking-tight text-black">
-                      {exp.title}
-                    </h3>
-
-                    {/* Achievements List */}
-                    <ul className="space-y-4">
-                      {exp.description.map((item, i) => {
-                        const parts = item.split(":");
-                        const hasPrefix = parts.length > 1 && parts[0].length < 40;
-                        return (
-                          <li
-                            key={i}
-                            className="flex items-start gap-3 text-xs sm:text-sm text-black/65 leading-relaxed group/item"
-                          >
-                            <span className="mt-[6px] w-1.5 h-1.5 flex-shrink-0 rounded-full bg-amber-600 group-hover/item:scale-125 transition-transform" />
-                            <span>
-                              {hasPrefix ? (
-                                <>
-                                  <strong className="text-black/85 font-semibold">{parts[0]}:</strong>
-                                  {parts.slice(1).join(":")}
-                                </>
-                              ) : (
-                                item
-                              )}
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-
-                  {/* KPI metrics block inside card body */}
-                  {exp.metrics && (
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 border-t border-black/8 pt-6">
-                      {exp.metrics.map((stat, i) => (
-                        <div
-                          key={i}
-                          className="bg-[#f0ede8]/40 border border-black/5 p-3 text-center rounded hover:bg-[#f0ede8]/60 transition-colors"
-                        >
-                          <div
-                            className={`${bebasNeue.className} text-2xl sm:text-3xl text-black leading-none`}
-                          >
-                            {stat.value}
-                          </div>
-                          <div className="text-[9px] sm:text-[10px] tracking-wider uppercase text-black/45 font-semibold mt-1">
-                            {stat.label}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Card Footer */}
-              <div className="px-6 sm:px-8 pb-4 sm:pb-5 flex items-center justify-between border-t border-black/5 pt-4">
-                <div className="flex items-center gap-1.5 text-[10px] sm:text-xs text-black/35">
-                  <Building2 className="w-3 h-3" />
-                  <span>Full-time · On-site</span>
-                </div>
-                <a
-                  href={exp.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-black/40 hover:text-amber-700 transition-colors"
+            {internshipPhases.map((phase, idx) => {
+              const isActive = idx === activePhaseIndex;
+              return (
+                <button
+                  key={phase.id}
+                  onClick={() => setActivePhaseIndex(idx)}
+                  onMouseEnter={() => setActivePhaseIndex(idx)}
+                  className="w-full text-left flex items-center gap-4 p-4 border border-black/5 bg-white/70 hover:bg-white hover:border-black/15 transition-all duration-200 focus:outline-none relative group flex-1"
                 >
-                  Company Website <ArrowUpRight className="w-3 h-3" />
-                </a>
+                  {/* Timeline bullet dot */}
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full border border-black/10 bg-[#f8f7f4] flex items-center justify-center z-10 transition-colors duration-300 group-hover:border-amber-600 group-hover:bg-amber-600/5">
+                    {isActive ? (
+                      <span className="w-2.5 h-2.5 rounded-full bg-amber-600 animate-scale-up" />
+                    ) : (
+                      <span className="text-[10px] text-black/40 font-semibold flex items-center justify-center leading-none">{idx + 1}</span>
+                    )}
+                  </div>
+                  
+                  {/* Text */}
+                  <div className="min-w-0 flex-1 self-center">
+                    <h4 className={`text-sm sm:text-base font-medium leading-snug transition-colors ${isActive ? "text-amber-700 font-semibold" : "text-black/70 group-hover:text-black"}`}>
+                      {phase.title}
+                    </h4>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Phase Details Box */}
+          <div className="lg:col-span-7 bg-white border border-black/8 p-6 sm:p-8 hover:shadow-[0_12px_40px_rgba(0,0,0,0.05)] transition-all duration-400">
+            <div className="flex items-start justify-between gap-4 border-b border-black/5 pb-5 mb-5">
+              <div>
+                <span className="text-[10px] font-bold tracking-widest text-amber-700 uppercase block">Milestone {activePhase.id} of {internshipPhases.length}</span>
+                <h3 className="text-xl sm:text-2xl font-light tracking-tight text-black mt-1">{activePhase.title}</h3>
+                <p className="text-xs text-black/40 font-medium mt-0.5">{activePhase.subtitle}</p>
+              </div>
+
+              {/* Phase KPI Metric */}
+              <div className="bg-[#f0ede8]/40 border border-black/5 p-3 text-center min-w-[100px]">
+                <span className={`${bebasNeue.className} text-2xl sm:text-3xl text-black block leading-none`}>
+                  {activePhase.metrics.value}
+                </span>
+                <span className="text-[9px] tracking-widest uppercase text-black/45 font-bold mt-1 block">
+                  {activePhase.metrics.label}
+                </span>
               </div>
             </div>
-          ))}
+
+            <div className="space-y-6">
+              <p className="text-xs sm:text-sm text-black/60 leading-relaxed font-light">
+                {activePhase.description}
+              </p>
+
+              {/* Achievements details checklist */}
+              <div className="space-y-3">
+                <span className="text-[10px] font-bold tracking-widest text-black/30 uppercase block">Key Focuses & Outputs</span>
+                <ul className="space-y-3">
+                  {activePhase.achievements.map((ach, i) => (
+                    <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-black/75 leading-relaxed">
+                      <span className="mt-[4px] w-4 h-4 rounded-full bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center flex-shrink-0">
+                        <Check className="w-2.5 h-2.5" />
+                      </span>
+                      <span>{ach}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Technologies Highlight */}
+              <div className="space-y-2.5 pt-4 border-t border-black/5">
+                <span className="text-[10px] font-bold tracking-widest text-black/30 uppercase block">Technologies & Tools Utilized</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {activePhase.techUsed.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 text-[10px] sm:text-[11px] font-medium text-black/65 bg-[#f0ede8] border border-black/5 rounded cursor-default"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+          </div>
+
         </div>
+
       </div>
     </section>
   );

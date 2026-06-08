@@ -13,9 +13,8 @@ const ContactSection = () => {
   return (
     <section
       id="contact"
-      className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 border-t border-black/10 bg-[#f0ede8] relative overflow-hidden"
+      className="py-20 sm:py-32 px-4 sm:px-6 border-t border-black/10 bg-[#f0ede8] relative overflow-hidden"
     >
-
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="mb-10 sm:mb-14 md:mb-16">
           <div className="flex items-center gap-4 mb-4">
@@ -40,7 +39,7 @@ const ContactSection = () => {
               <div className="w-12 h-[1.5px] bg-amber-600" />
             </div>
 
-            <div className="space-y-3 sm:space-y-4">
+            <div className="space-y-3.5">
               {contactInfo.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -49,14 +48,14 @@ const ContactSection = () => {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3 sm:gap-4 border border-black/10 bg-white/60 p-3 sm:p-4 md:p-5 hover:border-black hover:bg-white hover:shadow-[0_4px_16px_rgba(0,0,0,0.07)] transition-all"
+                    className="group flex items-center gap-4 border border-black/8 bg-white/70 p-4 sm:p-5 hover:border-black hover:bg-white hover:shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-all duration-300"
                   >
                     <div className="w-10 h-10 sm:w-12 sm:h-12 border border-black/15 flex items-center justify-center group-hover:border-black group-hover:bg-black group-hover:text-white transition-all flex-shrink-0 text-black">
                       <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[10px] sm:text-xs text-black/40 tracking-widest uppercase mb-0.5 sm:mb-1 font-semibold">{item.label}</p>
-                      <p className="text-xs sm:text-sm md:text-base text-black/70 font-light truncate group-hover:text-black">{item.value}</p>
+                      <p className="text-[10px] sm:text-xs text-black/40 tracking-widest uppercase mb-1 font-bold">{item.label}</p>
+                      <p className="text-xs sm:text-sm md:text-base text-black/70 font-light truncate group-hover:text-black transition-colors duration-200">{item.value}</p>
                     </div>
                   </a>
                 );
@@ -65,8 +64,8 @@ const ContactSection = () => {
           </div>
 
           {/* Right: Form */}
-          <div className="border border-black/10 bg-white/70 p-5 sm:p-6 md:p-8">
-            <h3 className="text-xl sm:text-2xl font-light mb-5 sm:mb-6 tracking-tight text-black">
+          <div className="border border-black/8 bg-white/70 p-6 sm:p-8 md:p-10 hover:shadow-[0_12px_36px_rgba(0,0,0,0.04)] hover:border-black/15 transition-all duration-400">
+            <h3 className="text-xl sm:text-2xl font-light mb-6 sm:mb-8 tracking-tight text-black">
               Send a Message
             </h3>
             <form
@@ -83,8 +82,8 @@ const ContactSection = () => {
                 { id: "name", label: "Name", type: "text", placeholder: "Your name" },
                 { id: "email", label: "Email", type: "email", placeholder: "your.email@example.com" },
               ].map((field) => (
-                <div key={field.id}>
-                  <label htmlFor={field.id} className="block text-[10px] sm:text-xs tracking-widest text-black/45 uppercase mb-2 font-semibold">
+                <div key={field.id} className="space-y-2">
+                  <label htmlFor={field.id} className="block text-[10px] sm:text-xs tracking-widest text-black/45 uppercase font-bold">
                     {field.label}
                   </label>
                   <input
@@ -92,14 +91,14 @@ const ContactSection = () => {
                     id={field.id}
                     name={field.id}
                     required
-                    className="w-full bg-white border border-black/15 px-3 sm:px-4 py-2 sm:py-3 text-sm text-black placeholder:text-black/30 focus:border-black focus:outline-none transition-colors"
+                    className="w-full bg-white border border-black/15 px-4 py-2.5 sm:py-3 text-sm text-black placeholder:text-black/30 focus:border-amber-600 focus:outline-none transition-colors duration-250"
                     placeholder={field.placeholder}
                   />
                 </div>
               ))}
 
-              <div>
-                <label htmlFor="message" className="block text-[10px] sm:text-xs tracking-widest text-black/45 uppercase mb-2 font-semibold">
+              <div className="space-y-2">
+                <label htmlFor="message" className="block text-[10px] sm:text-xs tracking-widest text-black/45 uppercase font-bold">
                   Message
                 </label>
                 <textarea
@@ -107,14 +106,14 @@ const ContactSection = () => {
                   name="message"
                   required
                   rows={4}
-                  className="w-full bg-white border border-black/15 px-3 sm:px-4 py-2 sm:py-3 text-sm text-black placeholder:text-black/30 focus:border-black focus:outline-none transition-colors resize-none"
+                  className="w-full bg-white border border-black/15 px-4 py-2.5 sm:py-3 text-sm text-black placeholder:text-black/30 focus:border-amber-600 focus:outline-none transition-colors duration-250 resize-none"
                   placeholder="Your message..."
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full h-11 sm:h-12 border border-black bg-black text-white flex items-center justify-center gap-2 hover:bg-transparent hover:text-black transition-all duration-300 text-xs sm:text-sm tracking-widest uppercase group"
+                className="w-full h-11 sm:h-12 border border-black bg-black text-white flex items-center justify-center gap-2 hover:bg-transparent hover:text-black transition-all duration-300 text-xs sm:text-sm tracking-widest uppercase group font-semibold"
               >
                 <span>Send Message</span>
                 <Send className="w-4 h-4 transition-transform group-hover:translate-x-1" />

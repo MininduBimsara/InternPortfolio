@@ -1,64 +1,151 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
 import { bebasNeue } from "@/app/fonts";
 
 const Footer = () => {
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const updateTime = () => {
+      const options: Intl.DateTimeFormatOptions = {
+        timeZone: "Asia/Colombo",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      };
+      setTime(new Date().toLocaleTimeString("en-US", options));
+    };
+
+    updateTime();
+    const interval = setInterval(updateTime, 60000);
+    return () => clearInterval(interval);
+  }, []);
+
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
+  const navLinks = [
+    { label: "Home", href: "#hero" },
+    { label: "Skills", href: "#skills" },
+    { label: "Experience", href: "#experience" },
+    { label: "Projects", href: "#work" },
+    { label: "Education", href: "#education" },
+    { label: "Certifications", href: "#certifications" },
+    { label: "Blog", href: "#blog" },
+    { label: "Contact", href: "#contact" }
+  ];
+
   return (
-    <footer className="py-12 sm:py-16 px-4 sm:px-6 border-t border-black/10 bg-[#f8f7f4]">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-8">
-          {/* Logo & Copyright */}
-          <div className="text-center sm:text-left">
-            <a
-              href="#"
-              className={`${bebasNeue.className} text-2xl sm:text-3xl tracking-widest text-black hover:text-black/60 transition-colors duration-300`}
-            >
-              MININDU BIMSARA
-            </a>
-            <p className="text-[10px] sm:text-xs text-black/40 mt-1.5 tracking-wide">
-              © {new Date().getFullYear()} All rights reserved.
-            </p>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex items-center gap-3">
-            {[
-              { href: "mailto:minindubim@gmail.com", Icon: Mail, label: "Email" },
-              { href: "https://github.com/MininduBimsara", Icon: Github, label: "GitHub" },
-              { href: "https://www.linkedin.com/in/minindu-abeywardena", Icon: Linkedin, label: "LinkedIn" },
-            ].map(({ href, Icon, label }) => (
+    <footer className="py-16 sm:py-24 px-4 sm:px-6 border-t border-black/10 bg-[#f8f7f4] relative overflow-hidden">
+      <div className="max-w-7xl mx-auto relative z-10">
+        
+        {/* Top Section */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 pb-14 border-b border-black/10">
+          
+          {/* Brand & Local Time Status */}
+          <div className="md:col-span-5 space-y-6">
+            <div>
               <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 sm:w-11 sm:h-11 border border-black/15 flex items-center justify-center text-black/50 hover:text-black hover:border-black hover:bg-black hover:text-white transition-all duration-300 group"
-                aria-label={label}
+                href="#"
+                className={`${bebasNeue.className} text-3xl sm:text-4xl tracking-widest text-black hover:text-amber-700 transition-colors duration-300`}
               >
-                <Icon className="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-110 transition-transform duration-300" />
+                MININDU BIMSARA
               </a>
-            ))}
+              <p className="text-xs sm:text-sm text-black/55 max-w-sm mt-3 leading-relaxed font-light">
+                Full-Stack Software Engineer Intern. Crafting robust backend architectures, high-performance web systems, and GIS integrations.
+              </p>
+            </div>
+
+            {/* Local Status Widget */}
+            <div className="flex items-center gap-6 text-xs text-black/60 bg-black/[0.02] border border-black/5 p-3.5 max-w-sm">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="font-semibold tracking-wider uppercase text-[10px]">Available</span>
+              </div>
+              <div className="h-4 w-px bg-black/15" />
+              <div>
+                <span className="text-[10px] text-black/40 block tracking-widest uppercase">Colombo, LK</span>
+                <span className="font-medium">{time || "12:00 PM"}</span>
+              </div>
+            </div>
           </div>
 
-          {/* Back to top */}
-          <button
-            onClick={scrollToTop}
-            className="group flex items-center gap-2 px-5 py-2.5 border border-black/15 text-black/60 hover:text-black hover:border-black hover:bg-black hover:text-white transition-all duration-300"
-          >
-            <span className="text-[10px] sm:text-xs tracking-widest uppercase font-semibold">Back to Top</span>
-            <ArrowUp className="w-3 h-3 sm:w-4 sm:h-4 group-hover:-translate-y-1 transition-transform duration-300" />
-          </button>
+          {/* Navigation Links */}
+          <div className="md:col-span-4 space-y-4">
+            <h4 className="text-[10px] sm:text-xs font-bold tracking-widest text-black/40 uppercase">
+              Navigation
+            </h4>
+            <div className="grid grid-cols-2 gap-2">
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="text-xs sm:text-sm text-black/60 hover:text-amber-700 transition-colors font-light"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Connect & Back to Top */}
+          <div className="md:col-span-3 flex flex-col justify-between items-start md:items-end gap-6 md:gap-0">
+            <div className="space-y-4 w-full md:text-right">
+              <h4 className="text-[10px] sm:text-xs font-bold tracking-widest text-black/40 uppercase">
+                Connect
+              </h4>
+              <div className="flex items-center gap-2.5 md:justify-end">
+                {[
+                  { href: "mailto:minindubim@gmail.com", Icon: Mail, label: "Email" },
+                  { href: "https://github.com/MininduBimsara", Icon: Github, label: "GitHub" },
+                  { href: "https://www.linkedin.com/in/minindu-abeywardena", Icon: Linkedin, label: "LinkedIn" },
+                ].map(({ href, Icon, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 border border-black/10 bg-white flex items-center justify-center text-black/50 hover:text-white hover:bg-black hover:border-black transition-all duration-300"
+                    aria-label={label}
+                  >
+                    <Icon className="w-4 h-4 transition-transform duration-350" />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <button
+              onClick={scrollToTop}
+              className="w-12 h-12 rounded-full border border-black/15 bg-white text-black hover:bg-black hover:text-white flex items-center justify-center transition-all duration-300 group shadow-sm"
+              aria-label="Back to Top"
+            >
+              <ArrowUp className="w-4 h-4 group-hover:-translate-y-0.5 transition-transform duration-300" />
+            </button>
+          </div>
+
         </div>
 
-        {/* Bottom line */}
-        <div className="mt-10 sm:mt-12 pt-6 border-t border-black/10 flex items-center justify-center gap-3 text-black/25">
-          <div className="w-8 sm:w-16 h-px bg-gradient-to-r from-transparent to-black/20" />
-          <span className="text-[10px] tracking-widest uppercase text-center">Designed & Developed with Passion</span>
-          <div className="w-8 sm:w-16 h-px bg-gradient-to-l from-transparent to-black/20" />
+        {/* Large Typographic Watermark Signature */}
+        <div className="py-8 select-none overflow-hidden flex justify-center border-b border-black/10">
+          <span
+            className={`${bebasNeue.className} text-4xl sm:text-6xl md:text-7xl lg:text-[7vw] leading-none tracking-[0.15em] text-transparent uppercase whitespace-nowrap`}
+            style={{ WebkitTextStroke: "1px rgba(0,0,0,0.06)" }}
+          >
+            MININDU BIMSARA
+          </span>
         </div>
+
+        {/* Bottom Strip */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-[11px] text-black/40 tracking-wider">
+            © {new Date().getFullYear()} Minindu Bimsara. All rights reserved.
+          </p>
+          <div className="flex items-center gap-2 text-black/25">
+            <span className="text-[9px] tracking-widest uppercase font-semibold">Built with Next.js & Tailwind</span>
+          </div>
+        </div>
+
       </div>
     </footer>
   );

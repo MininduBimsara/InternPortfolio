@@ -100,9 +100,9 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
             style={{ transitionDelay: "700ms" }}
           >
             {[
-              { value: "3.88", label: "GPA" },
+              { value: "3.89", label: "GPA" },
               { value: "2×", label: "Dean's List" },
-              { value: "5+", label: "Projects" },
+              { value: "10+", label: "Projects" },
             ].map(({ value, label }) => (
               <div key={label} className="flex flex-col">
                 <span className={`${bebasNeue.className} text-3xl sm:text-4xl text-black leading-none`}>{value}</span>
@@ -112,7 +112,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
           </div>
 
           {/* Scroll indicator */}
-          <div
+          {/* <div
             className={`flex items-center gap-3 mt-12 sm:mt-16 transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
             style={{ transitionDelay: "800ms" }}
           >
@@ -120,7 +120,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
             <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase font-semibold text-black/45">
               Scroll to explore
             </span>
-          </div>
+          </div> */}
         </div>
 
         {/* ── RIGHT COLUMN ── */}

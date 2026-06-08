@@ -4,7 +4,7 @@ import React from "react";
 import { ExternalLink, Award, ShieldCheck } from "lucide-react";
 import { bebasNeue } from "@/app/fonts";
 import {
-  SiUdemy, SiAmazon, SiGithub, SiSololearn, SiMiro, SiImdb,
+  SiUdemy, SiAmazon, SiGithub, SiSololearn, SiMiro,
 } from "react-icons/si";
 
 type Certification = {
@@ -23,7 +23,7 @@ const certificationsData: Certification[] = [
   { id: 3, title: "Microsoft Azure Fundamentals", provider: "Microsoft", issueDate: "Apr 2025", verifyUrl: "https://learn.microsoft.com/en-us/users/abeywardenamb-3331/achievements/pldz6534?ref=https%3A%2F%2Fwww.linkedin.com%2F", logo: SiMiro, category: "Cloud" },
   { id: 4, title: "JavaScript for Beginners", provider: "Alison", issueDate: "May 2024", verifyUrl: "https://alison.com/certification/check/331a01eb09", logo: Award, category: "Programming" },
   { id: 5, title: "Introduction to GitHub", provider: "Microsoft", issueDate: "May 2025", verifyUrl: "https://learn.microsoft.com/api/achievements/share/en-us/ABEYWARDENAMB-3331/BC6AJEUD?sharingId=699F40254D109152", logo: SiGithub, category: "Dev Tools" },
-  { id: 6, title: "Getting Started with Cybersecurity", provider: "IBM", issueDate: "Apr 2025", verifyUrl: "https://www.credly.com/badges/19971531-e85a-4eca-8a06-6ff35a311226e/public_url", logo: SiImdb, category: "Security" },
+  { id: 6, title: "Getting Started with Cybersecurity", provider: "IBM", issueDate: "Apr 2025", verifyUrl: "https://www.credly.com/badges/19971531-e85a-4eca-8a06-6ff35a311226e/public_url", logo: ShieldCheck, category: "Security" },
   { id: 7, title: "Foundations of Artificial Intelligence", provider: "SoloLearn", issueDate: "Jun 2024", verifyUrl: "https://www.sololearn.com/certificates/course/en/ABEYWARDENAMB/1234567", logo: SiSololearn, category: "AI & Data" },
   { id: 8, title: "Ultimate SEO Course 2025: Beginner to Advanced SEO with AI", provider: "Udemy", issueDate: "Dec 2025", verifyUrl: "https://www.udemy.com/certificate/UC-0a740668-97e4-4d74-abd7-5619686bcba8/", logo: SiUdemy, category: "SEO" },
   { id: 9, title: "GeoAI Essentials Workshop", provider: "GIS Solutions (Pvt) Ltd", issueDate: "Sep 2025", verifyUrl: "#", logo: Award, category: "AI & Data" },
