@@ -78,10 +78,10 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
             <p className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-light text-black/80 tracking-wide">
               Software Engineer
             </p>
-            <span className="inline-flex items-center gap-1.5 border border-black/20 px-3 py-1 text-[10px] sm:text-xs tracking-widest uppercase font-semibold text-black/50 rounded-full">
+            {/* <span className="inline-flex items-center gap-1.5 border border-black/20 px-3 py-1 text-[10px] sm:text-xs tracking-widest uppercase font-semibold text-black/50 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
               Available
-            </span>
+            </span> */}
           </div>
 
           {/* Short tagline */}
@@ -134,14 +134,14 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
           </div>
 
           {/* Image container */}
-          <div className="relative w-full h-full overflow-hidden z-10">
+          <div className="relative w-full h-full overflow-hidden z-10 group cursor-pointer">
             <Image
               src="/newblack.png"
               alt="Minindu Bimsara"
               fill
               priority
               quality={90}
-              className="object-cover object-top filter grayscale scale-[1.32] origin-top"
+              className="object-cover object-top filter grayscale scale-[1.32] origin-top transition-all duration-700 ease-out group-hover:scale-[1.35] group-hover:grayscale-0 group-hover:contrast-[1.05] group-hover:brightness-[1.02]"
               style={{
                 maskImage: "linear-gradient(to bottom, black 70%, transparent 100%)",
                 WebkitMaskImage: "linear-gradient(to bottom, black 70%, transparent 100%)",

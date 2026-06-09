@@ -10,9 +10,9 @@ const formatDate = (value: string) =>
 
 const BlogShowcase = () => {
   const stats = [
-    { icon: PenTool, label: "Articles Published", value: "6" },
-    { icon: TrendingUp, label: "Total Reads", value: "120+" },
-    { icon: TrendingUp, label: "Followers", value: "25+" },
+    { icon: PenTool, label: "Articles Published", value: "10+" },
+    { icon: TrendingUp, label: "Total Reads", value: "50+" },
+    { icon: TrendingUp, label: "Followers", value: "10+" },
   ];
 
   const [featured, ...rest] = blogs;

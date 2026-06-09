@@ -123,10 +123,10 @@ const ExperienceSection = () => {
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="text-base sm:text-lg font-bold text-black leading-tight">GIS Solutions (Pvt) Ltd</h3>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase bg-emerald-50 border border-emerald-200 text-emerald-700">
+                {/* <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase bg-emerald-50 border border-emerald-200 text-emerald-700">
                   <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
                   Active
-                </span>
+                </span> */}
               </div>
               <p className="text-xs text-black/45 mt-0.5 font-light">Member of Agility Innovation Group · Software Engineer Intern</p>
             </div>
