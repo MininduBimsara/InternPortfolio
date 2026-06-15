@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       "Intern Software Engineer crafting pixel-perfect interfaces and elegant code. Explore my projects, experience, and technical skills.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image (1).png",
         width: 1200,
         height: 630,
         alt: "Minindu Abeywardena - Intern Software Engineer Portfolio",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     title: "Minindu Abeywardena | Intern Software Engineer Portfolio",
     description:
       "Intern Software Engineer crafting pixel-perfect interfaces and elegant code.",
-    images: ["/og-image.png"],
+    images: ["/og-image (1).png"],
     creator: "@MininduBimsara",
   },
   robots: {
