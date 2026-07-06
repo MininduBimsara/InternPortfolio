@@ -16,7 +16,6 @@ const BlogShowcase = () => {
   ];
 
   const [featured, ...rest] = blogs;
-
   return (
     <section
       id="blog"
