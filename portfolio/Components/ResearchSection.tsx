@@ -52,7 +52,7 @@ const ResearchSection = () => {
   const tabNames = [
     "Predictive Maintenance (IEEE)",
     "Flood Disaster Response (iPURSE)",
-    "Cognitive Accessibility (Kelaniya)"
+    "Inclusive Early Warning Systems (Kelaniya & Deakin)"
   ];
 
   return (
