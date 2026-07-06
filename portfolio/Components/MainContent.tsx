@@ -7,6 +7,10 @@ import HeroSection from "./Hero";
 import { projectData } from "@/data/projects";
 
 // Dynamic imports for below-the-fold components to reduce initial bundle size
+const ResearchSection = dynamic(() => import("./ResearchSection"), {
+  loading: () => <div className="py-32 animate-pulse bg-white/5" />,
+});
+
 const TechSkillsCarousel = dynamic(() => import("./TechSkillsCarousel"), {
   loading: () => <div className="py-24 animate-pulse bg-white/5" />,
 });
@@ -67,9 +71,11 @@ const MainContent = () => {
     <>
       <Header scrollY={scrollY} />
       <HeroSection scrollY={scrollY} />
+
       <div id="skills">
         <TechSkillsCarousel />
       </div>
+      <ResearchSection />
       <ExperienceSection />
       <InteractiveProjectShowcase projects={projectData} />
       <div id="education">
