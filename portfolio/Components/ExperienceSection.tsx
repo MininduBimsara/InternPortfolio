@@ -128,14 +128,14 @@ const ExperienceSection = () => {
                   Active
                 </span> */}
               </div>
-              <p className="text-xs text-black/45 mt-0.5 font-light">Member of Agility Innovation Group · Software Engineer Intern</p>
+              <p className="text-xs text-black/45 mt-0.5 font-light">Member of Agility Innovation Group · Software Engineer Intern (Completed, Extended Period)</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 self-stretch sm:self-auto justify-between sm:justify-end border-t sm:border-t-0 border-black/5 pt-3 sm:pt-0">
             <div className="text-xs text-black/45 flex items-center gap-1.5 flex-wrap">
               <span className="flex items-center gap-1"><Building2 className="w-3.5 h-3.5" /> Colombo, LK (On-site)</span>
               <span className="hidden sm:inline text-black/20">•</span>
-              <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5 text-amber-600" /> Sep 2025 – Present</span>
+              <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5 text-amber-600" /> Sep 2025 – Jul 2026</span>
             </div>
             <a
               href="https://gislk.com/"

@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import * as simpleIcons from "simple-icons";
 import { type SimpleIcon } from "simple-icons";
+import { FaJava } from "react-icons/fa";
 
 const iconMap: Record<string, keyof typeof simpleIcons> = {
   JavaScript: "siJavascript",
@@ -30,6 +31,19 @@ const iconMap: Record<string, keyof typeof simpleIcons> = {
   Supabase: "siSupabase",
   Vercel: "siVercel",
   GitHub: "siGithub",
+  C: "siC",
+  Python: "siPython",
+  Bootstrap: "siBootstrap",
+  PostgreSQL: "siPostgresql",
+  Bitbucket: "siBitbucket",
+  Jira: "siJira",
+  ArcGIS: "siArcgis",
+  FastAPI: "siFastapi",
+  LangChain: "siLangchain",
+  LangGraph: "siLanggraph",
+  TensorFlow: "siTensorflow",
+  Gemini: "siGooglegemini",
+  "Alibaba Cloud": "siAlibabacloud",
 };
 
 interface TechIconProps {

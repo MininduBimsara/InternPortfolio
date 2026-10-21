@@ -6,10 +6,10 @@ export const projectData: Project[] = [
     id: 1,
     title: "EventLanka",
     category: "Full Stack MERN Platform",
-    year: "2026",
+    year: "2025",
     image: "/EventLanka.png",
     description:
-      "A responsive event creation and ticket booking platform for Sri Lanka. Features include a user portal, organizer dashboard, admin panel, QR e-ticketing, and secure payments.",
+      "A responsive event creation and ticket booking platform for Sri Lanka. Features include a user portal, organizer dashboard, admin panel, QR e-ticketing, and secure payments. Deployed on Azure and Vercel.",
     techStack: [
       "MongoDB",
       "Express.js",
@@ -28,10 +28,10 @@ export const projectData: Project[] = [
     id: 2,
     title: "Haritha Ceylon",
     category: "Microservices Architecture",
-    year: "2026",
+    year: "2025",
     image: "/HarithaCeylon.png",
     description:
-      "An eco-conscious MERN platform built using microservices with secure JWT authentication and Redux state management. The application is fully containerized using Docker and deployed with RabbitMQ.",
+      "An eco-conscious MERN platform built on a fully containerized microservices architecture with JWT authentication, PayPal payments, and RabbitMQ messaging. Deployed via Docker Hub and Vercel.",
     techStack: [
       "Microservices",
       "MongoDB",
@@ -39,7 +39,10 @@ export const projectData: Project[] = [
       "React (TypeScript)",
       "Node.js",
       "Tailwind CSS",
+      "Redux",
       "Framer Motion",
+      "JWT",
+      "PayPal API",
       "RabbitMQ",
       "Docker",
     ],
@@ -49,7 +52,7 @@ export const projectData: Project[] = [
     id: 3,
     title: "FuelWiseLK",
     category: "Java Full Stack Application",
-    year: "2026",
+    year: "2025",
     image: "/Home_Page.png",
     description:
       "A fuel quota system for vehicle owners and station operators in Sri Lanka, built with RESTful APIs, JWT authentication, and Twilio/Mailgun integration for notifications.",

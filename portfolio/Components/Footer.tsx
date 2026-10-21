@@ -28,6 +28,7 @@ const Footer = () => {
   const navLinks = [
     { label: "Home", href: "#hero" },
     { label: "Skills", href: "#skills" },
+    { label: "Research", href: "#research" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#work" },
     { label: "Education", href: "#education" },
@@ -53,7 +54,7 @@ const Footer = () => {
                 MININDU BIMSARA
               </a>
               <p className="text-xs sm:text-sm text-black/55 max-w-sm mt-3 leading-relaxed font-light">
-                Full-Stack Software Engineer Intern. Crafting robust backend architectures, high-performance web systems, and GIS integrations.
+                Full-Stack Software Engineer. Building production-grade web systems, GIS integrations, and applied AI.
               </p>
             </div>
 

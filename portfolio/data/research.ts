@@ -28,11 +28,11 @@ export const researchData: ResearchItem[] = [
     id: 1,
     title:
       "An Agentic Generative AI Framework for Industrial Predictive Maintenance: Physics-Aware Anomaly Detection with Multimodal RAG",
-    affiliation: "IEEE IES Research",
-    period: "Jan 2026 – Apr 2026",
+    affiliation: "IEEE IES Generative AI Challenge 2026",
+    period: "Mar 2026 – Jun 2026",
     status: "Completed",
     statusColor: "cyan",
-    badge: "IEEE Conference, Melbourne",
+    badge: "Presented at IEEE IRAI 2026, La Trobe University, Melbourne (3 Sep 2026)",
     contributions: [
       {
         label: "Anomaly Detection Engine",
@@ -106,10 +106,10 @@ export const researchData: ResearchItem[] = [
     title:
       "A Multi-Agent AI Framework for Real-Time Flood Disaster Response Using Satellite Imagery and Geospatial Analysis",
     affiliation: "ZYNAPTRIX Team Research",
-    period: "Apr 2026 – Present",
-    status: "In Progress",
-    statusColor: "purple",
-    badge: "Abstract accepted — iPURSE 2026",
+    period: "Apr 2026 – Aug 2026",
+    status: "Completed",
+    statusColor: "cyan",
+    badge: "Poster presented — iPURSE 2026, Univ. of Peradeniya (21 Aug 2026)",
     contributions: [
       {
         label: "Multi-Agent Orchestration",
@@ -174,8 +174,10 @@ export const researchData: ResearchItem[] = [
       "Streamlit",
       "Folium",
       "GeoPandas",
+      "OSMnx",
       "NetworkX",
       "Open-Meteo API",
+      "AMD MI300X",
       "Docker",
     ],
   },
@@ -183,8 +185,9 @@ export const researchData: ResearchItem[] = [
     id: 3,
     title:
       "Designing Disaster Early Warning Systems for Users with Cognitive Impairments",
-    affiliation: "University of Kelaniya & Deakin University",
-    period: "March 2026 – Present",
+    affiliation:
+      "University of Kelaniya · Supervised by Dr. Anuradha Madugalla (Deakin) & Dr. Nalin Warnajith",
+    period: "Mar 2026 – Present",
     status: "In Progress",
     statusColor: "purple",
     badge: "SENG 43216 Research Project",

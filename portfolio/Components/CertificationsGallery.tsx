@@ -18,6 +18,7 @@ type Certification = {
 };
 
 const certificationsData: Certification[] = [
+  { id: 13, title: "Generative AI for Software Development (Professional Certificate)", provider: "DeepLearning.AI", issueDate: "2026", verifyUrl: "https://www.deeplearning.ai/certificates/72046729-283a-453c-a3a9-efc5a774ffdb", logo: Award, category: "AI & Data" },
   { id: 12, title: "Agentic AI", provider: "DeepLearning.AI", issueDate: "May 2026", verifyUrl: "https://learn.deeplearning.ai/certificates/908bc9b3-f87e-434a-a611-6e94129f5f08", logo: Award, category: "AI & Data" },
   { id: 1, title: "Java for Beginners", provider: "Udemy", issueDate: "Jun 2024", verifyUrl: "https://www.udemy.com/certificate/UC-36788f9ab-66c7-4be0-a58c-c251441d1239/", logo: SiUdemy, category: "Programming" },
   { id: 2, title: "AWS Educate: Introduction to Cloud 101", provider: "Amazon Web Services", issueDate: "May 2025", verifyUrl: "https://www.credly.com/badges/61212020-d6d2-4ea0-98f4-80ff390e1d45/public_url", logo: SiAmazon, category: "Cloud" },

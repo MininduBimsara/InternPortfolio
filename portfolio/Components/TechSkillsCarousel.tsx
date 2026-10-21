@@ -10,6 +10,8 @@ const techSkills: string[] = [
   "AWS", "Azure", "Figma", "PHP", "HTML5", "CSS3", "Redux", "Nextjs",
   "Framer", "RabbitMQ", "PayPal", "Laravel", "Nestjs", "Vuejs",
   "Postman", "Supabase", "Vercel", "GitHub",
+  "C", "Python", "Bootstrap", "PostgreSQL", "Bitbucket", "Jira", "ArcGIS",
+  "FastAPI", "LangChain", "LangGraph", "TensorFlow", "Gemini", "Alibaba Cloud",
 ];
 
 const TechSkillsCarousel = () => {

@@ -22,7 +22,7 @@ const educationHistory: EducationItem[] = [
     degree: "BSc (Hons) in Software Engineering",
     institution: "University of Kelaniya",
     location: "Kelaniya, Sri Lanka",
-    gpa: "3.88 / 4.0",
+    gpa: "3.89 / 4.0",
     highlight: "2× Dean's List",
     details: [
       "Awarded Dean's List recognition by the Faculty of Science for academic excellence in Year 2 (GPA: 3.98)",

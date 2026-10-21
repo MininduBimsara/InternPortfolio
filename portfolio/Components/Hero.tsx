@@ -89,7 +89,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ scrollY }) => {
             className={`mt-4 sm:mt-5 text-sm sm:text-base text-black/50 leading-relaxed max-w-md font-light transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
             style={{ transitionDelay: "600ms" }}
           >
-            Crafting pixel-perfect interfaces & scalable back-end systems.
+            Building GIS-integrated platforms & production-grade systems.
             <br className="hidden sm:block" />
             BSc Software Engineering · University of Kelaniya
           </p>

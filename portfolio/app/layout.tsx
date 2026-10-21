@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Minindu Abeywardena",
   },
   description:
-    "Minindu Abeywardena - Software Engineer specializing in full-stack development, modern web technologies, and creating pixel-perfect user interfaces. Explore my projects, experience, and technical skills.",
+    "Minindu Abeywardena - Software Engineer specializing in full-stack development, GIS-integrated platforms, and applied AI. Explore my research, projects, experience, and technical skills.",
   keywords: [
     "Minindu Abeywardena",
     "Minindu",
@@ -20,8 +20,11 @@ export const metadata: Metadata = {
     "Bimsara",
     "Minindu Bimsara",
     "Bimsara Abeywardena",
-    "Intern Software Engineer",
-    "Intern",
+    "Software Engineer",
+    "GIS",
+    "LangGraph",
+    "Agentic AI",
+    "Laravel",
     "Full Stack Developer",
     "Web Developer",
     "React Developer",
@@ -48,7 +51,7 @@ export const metadata: Metadata = {
     siteName: "Minindu Abeywardena Portfolio",
     title: "Minindu Abeywardena | Software Engineer Portfolio",
     description:
-      "Software Engineer crafting pixel-perfect interfaces and elegant code. Explore my projects, experience, and technical skills.",
+      "Software Engineer building GIS-integrated platforms, full-stack systems, and applied AI. Explore my research, projects, and experience.",
     images: [
       {
         url: "/og-image (1).png",
@@ -62,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Minindu Abeywardena | Software Engineer Portfolio",
     description:
-      "Software Engineer crafting pixel-perfect interfaces and elegant code.",
+      "Software Engineer building GIS-integrated platforms, full-stack systems, and applied AI.",
     images: ["/og-image (1).png"],
     creator: "@MininduBimsara",
   },
@@ -100,7 +103,7 @@ export default function RootLayout({
     image: "https://www.mininduabeywardena.xyz/newblack1.jpeg",
     jobTitle: "Software Engineer",
     description:
-      "Software Engineer specializing in full-stack development and modern web technologies",
+      "Software Engineer specializing in full-stack development, GIS-integrated platforms, and applied AI",
     sameAs: [
       "https://github.com/MininduBimsara",
       "https://www.linkedin.com/in/minindu-abeywardena",

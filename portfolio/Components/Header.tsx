@@ -53,6 +53,7 @@ const Header: React.FC<HeaderProps> = ({ scrollY: externalScrollY }) => {
 
   const navItems = [
     { label: "Skills", href: "#skills" },
+    { label: "Research", href: "#research" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#work" },
     { label: "Education", href: "#education" },

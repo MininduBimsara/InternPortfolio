@@ -35,13 +35,13 @@ const getContributionIcon = (label: string) => {
 
 const ResearchSection = () => {
   const [activeTab, setActiveTab] = useState<number>(0);
-  const [expandedCard, setExpandedCard] = useState<number | null>(0); // Default first expanded
+  const [expandedCard, setExpandedCard] = useState<number | null>(null); // All collapsed by default
 
   const activeResearch: ResearchItem = researchData[activeTab];
 
   const handleTabChange = (index: number) => {
     setActiveTab(index);
-    setExpandedCard(0); // Reset to first card expanded for the new tab
+    setExpandedCard(null); // Collapse all cards for the new tab
   };
 
   const toggleCard = (index: number) => {
