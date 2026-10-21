@@ -141,4 +141,28 @@ export const projectData: Project[] = [
     ],
     repoLink: "https://github.com/MininduBimsara/arcgis-storymaps-contest.git", // Update with your actual repo link
   },
+  {
+    id: 8,
+    title: "ConstructPro ERP",
+    category: "Microservices ERP Platform · Team of 4",
+    year: "2026",
+    image: "/constructpro.svg", // Replace with a real screenshot (e.g. /constructpro.png) when available
+    description:
+      "A group project (SENG 34213, University of Kelaniya): an ERP for construction companies covering the sales-to-delivery workflow, from leads and quotations to projects, tasks, invoicing and payments. A NestJS API gateway fronts domain services with JWT and role-based access, plus signed Cloudinary document uploads, Google Calendar integration, and AI forecasting with a RAG feature. The Next.js dashboard adds a client portal and role-based routing.",
+    techStack: [
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS 4",
+      "Redux Toolkit",
+      "JWT",
+      "Google OAuth",
+      "Cloudinary",
+      "Vercel",
+    ],
+    repoLink: "https://github.com/ConstructPro-ERP",
+  },
 ];
