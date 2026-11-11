@@ -109,22 +109,28 @@ const ResearchSection = () => {
           {/* LEFT PANEL: Sticky Metadata & Tech Stack */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
             
-            {/* Badges/Status Row */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 border border-black/15 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-black/60 bg-black/5">
-                <Award className="w-3.5 h-3.5 text-amber-600" />
-                {activeResearch.badge}
-              </span>
-              
-              {/* Dynamic Status Badge */}
-              <span className={`inline-flex items-center gap-1.5 border px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider ${
-                activeResearch.statusColor === "cyan"
-                  ? "bg-cyan-500/10 text-cyan-800 border-cyan-500/20"
-                  : "bg-purple-500/10 text-purple-800 border-purple-500/20"
-              }`}>
-                <span className={`w-2 h-2 rounded-full ${
-                  activeResearch.statusColor === "cyan" ? "bg-cyan-500 animate-pulse" : "bg-purple-500 animate-pulse"
-                }`} />
+            {/* Header Eyebrow & Status Row */}
+            <div className="flex items-center justify-between gap-3 border-b border-black/8 pb-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-5 h-[1.5px] bg-amber-600" />
+                <span className="text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-black/50">
+                  Research 0{activeResearch.id}
+                </span>
+              </div>
+
+              {/* Status Tag */}
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-bold tracking-widest uppercase border ${
+                  activeResearch.status === "Completed"
+                    ? "bg-white border-black/15 text-black/80"
+                    : "bg-amber-500/10 border-amber-600/30 text-amber-800"
+                }`}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    activeResearch.status === "Completed" ? "bg-emerald-600" : "bg-amber-600 animate-pulse"
+                  }`}
+                />
                 {activeResearch.status}
               </span>
             </div>
@@ -134,11 +140,30 @@ const ResearchSection = () => {
               {activeResearch.title}
             </h3>
 
+            {/* Dissemination / Presentation Accolade Box */}
+            {activeResearch.badge && (
+              <div className="bg-white border border-black/10 border-l-[3px] border-l-amber-600 p-3.5 sm:p-4 shadow-xs">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-6 h-6 rounded bg-amber-50 border border-amber-200/60 flex items-center justify-center flex-shrink-0 text-amber-700 mt-0.5">
+                    <Award className="w-3.5 h-3.5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <span className="text-[10px] font-bold tracking-widest uppercase text-amber-700 block">
+                      Dissemination & Presentation
+                    </span>
+                    <p className="text-xs sm:text-[13px] text-black/80 font-normal leading-relaxed mt-0.5">
+                      {activeResearch.badge}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Affiliation & Period Info */}
-            <div className="space-y-2 border-t border-b border-black/8 py-4 text-sm text-black/60 font-light">
-              <div className="flex items-center gap-2.5">
-                <Building2 className="w-4 h-4 text-black/40 flex-shrink-0" />
-                <span>{activeResearch.affiliation}</span>
+            <div className="space-y-2.5 border-t border-b border-black/8 py-4 text-xs sm:text-sm text-black/60 font-light">
+              <div className="flex items-start gap-2.5">
+                <Building2 className="w-4 h-4 text-black/40 flex-shrink-0 mt-0.5" />
+                <span className="leading-snug">{activeResearch.affiliation}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Calendar className="w-4 h-4 text-black/40 flex-shrink-0" />
