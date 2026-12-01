@@ -16,6 +16,48 @@ interface InternshipPhase {
   metrics: { value: string; label: string };
 }
 
+interface CurrentExperience {
+  role: string;
+  company: string;
+  employmentType: string;
+  period: string;
+  location: string;
+  logo: string;
+  logoAlt: string;
+  highlights: string[];
+}
+
+const currentExperiences: CurrentExperience[] = [
+  {
+    role: "Associate Software Engineer",
+    company: "SENYX Software",
+    employmentType: "Part-time",
+    period: "Sep 2026 – Present",
+    location: "Colombo, Western Province, Sri Lanka · Remote",
+    logo: "/senyx-software-logo.png",
+    logoAlt: "SENYX Software logo",
+    highlights: [
+      "Contribute to Flutter mobile applications across development, QA, automation testing with Playwright, and Play Store deployment.",
+      "Develop websites alongside mobile applications.",
+      "Built a stock management system and trained an intern as part of this work."
+    ]
+  },
+  {
+    role: "Co-Founder & AI Research Engineer",
+    company: "Zynaptrix",
+    employmentType: "Self-employed",
+    period: "Mar 2026 – Present",
+    location: "Kelaniya, Western Province, Sri Lanka · Remote",
+    logo: "/zynaptrix-logo.png",
+    logoAlt: "Zynaptrix logo",
+    highlights: [
+      "Co-founded a research company and helped establish its research work.",
+      "Presented research in Melbourne and contributed to flood-response research.",
+      "Continue contributing to research at the company."
+    ]
+  }
+];
+
 const internshipPhases: InternshipPhase[] = [
   {
     id: 1,
@@ -106,6 +148,61 @@ const ExperienceSection = () => {
           <h2 className={`${bebasNeue.className} text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-black`}>
             EXPERIENCE
           </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+          {currentExperiences.map((experience) => (
+            <article
+              key={experience.company}
+              className="border border-black/8 bg-white p-5 sm:p-6 hover:border-black/15 transition-all duration-300"
+            >
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-[#f8f7f4] border border-black/8 flex items-center justify-center flex-shrink-0">
+                  <Image
+                    src={experience.logo}
+                    alt={experience.logoAlt}
+                    width={48}
+                    height={48}
+                    className="object-contain"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-base sm:text-lg font-bold text-black leading-tight">
+                      {experience.role}
+                    </h3>
+                    <span className="inline-flex px-2 py-0.5 text-[10px] font-semibold bg-emerald-50 border border-emerald-200 text-emerald-700 whitespace-nowrap">
+                      Present
+                    </span>
+                  </div>
+                  <p className="text-sm text-black/70 mt-0.5">
+                    {experience.company} · {experience.employmentType}
+                  </p>
+                  <div className="mt-2 space-y-1 text-xs text-black/45">
+                    <p className="flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
+                      {experience.period}
+                    </p>
+                    <p className="flex items-center gap-1.5">
+                      <Building2 className="w-3.5 h-3.5 flex-shrink-0" />
+                      {experience.location}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <ul className="mt-5 space-y-2 border-t border-black/5 pt-4">
+                {experience.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-black/65 leading-relaxed"
+                  >
+                    <Check className="w-3.5 h-3.5 mt-0.5 text-amber-700 flex-shrink-0" />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
 
         {/* Company Overview Bar */}
